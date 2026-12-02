@@ -638,14 +638,26 @@ let data = null;
 const ui = { tab:"ringkasan", closed:{}, open:{}, confirmDelete:false };
 
 /* ----- komunikasi dengan Apps Script ----- */
-function hasServer(){ return !!(window.google && google.script && google.script.run); }
+const API_URL = "https://script.google.com/macros/s/AKfycbxNEvm6fO97edbSIsmYOsPIlnTq8NhnahJs7nATqOXCIDwsX2EyrXasy5lHf7q3VzJ5/exec";
+const inScript = () => !!(window.google && google.script && google.script.run);
+function hasServer(){ return inScript() || !!API_URL; }
 function rpc(action, payload){
-  return new Promise((resolve,reject)=>{
-    if(!hasServer()){ reject(new Error("no-server")); return; }
-    try{
-      google.script.run.withSuccessHandler(r=>resolve(r)).withFailureHandler(e=>reject(e)).api(Object.assign({action}, payload||{}));
-    }catch(e){ reject(e); }
-  });
+  const req = Object.assign({action}, payload||{});
+  if(inScript()){
+    return new Promise((resolve,reject)=>{
+      try{ google.script.run.withSuccessHandler(r=>resolve(r)).withFailureHandler(e=>reject(e)).api(req); }
+      catch(e){ reject(e); }
+    });
+  }
+  // Dibuka dari GitHub Pages: bicara ke Apps Script lewat fetch (tanpa cookie Google, jadi bebas masalah banyak akun)
+  const ctl = ("AbortController" in window) ? new AbortController() : null;
+  const timer = ctl ? setTimeout(()=>ctl.abort(), 30000) : null;
+  return fetch(API_URL, {
+    method:"POST", redirect:"follow", credentials:"omit",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify(req), signal: ctl ? ctl.signal : undefined
+  }).then(r=>{ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
+    .finally(()=>{ if(timer) clearTimeout(timer); });
 }
 
 /* ----- sinkronisasi ----- */
@@ -753,9 +765,7 @@ async function submitAuth(ev){
     if(!r || !r.ok){ errEl.textContent = (r && r.error) || "Gagal masuk. Coba lagi."; }
     else startSession(r);
   }catch(e){
-    errEl.textContent = hasServer()
-      ? "Tidak bisa terhubung ke server. Periksa internet lalu coba lagi."
-      : "Halaman ini harus dibuka lewat link web app dari panitia (Google Apps Script).";
+    errEl.textContent = "Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.";
   }finally{
     authBusy = false; btn.disabled = false; btn.textContent = authMode==="login" ? "Masuk" : "Buat akun";
   }

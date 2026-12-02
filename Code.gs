@@ -22,6 +22,18 @@ function doGet() {
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
+/* Dipanggil dari situs di GitHub Pages lewat fetch (teks biasa berisi JSON). */
+function doPost(e) {
+  var out;
+  try {
+    var body = (e && e.postData && e.postData.contents) || '{}';
+    out = api(JSON.parse(body));
+  } catch (err) {
+    out = { ok: false, error: 'Permintaan tidak valid.' };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
 /* ---------------- API tunggal yang dipanggil dari halaman ---------------- */
 function api(req) {
   try {
