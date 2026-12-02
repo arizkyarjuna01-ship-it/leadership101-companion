@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17407a">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<title>Pendamping Leadership 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: satu kolom sempit untuk HP, melebar sampai 920px di laptop; header biru-ke-jingga seperti sampul guidebook, kartu putih bergaris tipis. */
+:root{
+  --ink:#0e2342;
+  --sky:#2a74bd;
+  --sky-soft:#e7f0fb;
+  --torch:#e8801a;
+  --rose:#d6406a;
+  --leaf:#1f8a5b;
+  --paper:#ffffff;
+  --bg:#eef4fb;
+  --line:#cddcee;
+  --muted:#52668a;
+  --font-display:"Lilita One","Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif;
+  --font-body:"Nunito Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-text-size-adjust:100%;
+  min-height:100%;
+}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.01em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--sky);font-weight:700}
+:focus-visible{outline:3px solid var(--torch);outline-offset:2px;border-radius:6px}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Auth ---------- */
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+  background:linear-gradient(160deg,#1d4f8f 0%,#2a74bd 45%,#e8801a 120%)}
+.auth-card{background:var(--paper);border-radius:20px;padding:24px 20px;width:100%;max-width:400px;box-shadow:0 18px 50px rgba(8,25,55,.35)}
+.auth-card .brand{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.auth-card h1{font-size:28px;line-height:1.05}
+.auth-card .tag{color:var(--muted);font-size:14px;margin:2px 0 0}
+.seg{display:flex;background:var(--sky-soft);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;padding:10px 12px;border-radius:9px;font-weight:700;min-height:44px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px rgba(14,35,66,.18)}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.field label{font-weight:700;font-size:14px}
+.field input[type=text],.field input[type=password],.field input[type=search]{
+  border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;min-height:48px;background:#fff;color:var(--ink);width:100%}
+.field input:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px rgba(42,116,189,.2)}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
+.check input{width:20px;height:20px;accent-color:var(--sky)}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;min-height:48px;background:var(--torch);color:#fff;width:100%;margin-top:16px;font-size:16px}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--sky);border:2px solid var(--line);width:auto;margin:0;min-height:40px;padding:6px 14px;font-size:14px}
+.btn.small{width:auto;margin:0;min-height:40px;padding:6px 14px;font-size:14px}
+.err{color:var(--rose);font-weight:700;font-size:14px;min-height:20px;margin:10px 0 0}
+.note-box{background:var(--sky-soft);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin-top:14px}
+
+/* ---------- App shell ---------- */
+header.top{background:linear-gradient(120deg,#17407a 0%,#2a74bd 70%,#3b8fd6 100%);color:#fff;padding:14px 16px 0;position:relative}
+header.top::after{content:"";display:block;height:5px;margin:12px -16px 0;background:linear-gradient(90deg,var(--torch),#f4a940,var(--rose))}
+.top-in{max-width:920px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top-in h1{font-size:22px;line-height:1.1}
+.top-in .sub{font-size:12px;opacity:.85;margin:2px 0 0;font-weight:600}
+.who{display:flex;align-items:center;gap:8px}
+.who .nick{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-weight:800;font-size:14px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who button{background:transparent;border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;min-height:36px}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(14,35,66,.06)}
+.tabs-in{max-width:920px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs-in button{flex:0 0 auto;border:0;background:transparent;padding:14px 14px 11px;font-weight:800;color:var(--muted);border-bottom:4px solid transparent;min-height:50px;white-space:nowrap}
+.tabs-in button[aria-current="page"]{color:var(--ink);border-bottom-color:var(--torch)}
+main{max-width:920px;margin:0 auto;padding:16px 16px 80px}
+.page-title{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.page-title h2{font-size:30px;line-height:1}
+.page-title p{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+/* ---------- Accordion ---------- */
+.acc{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.acc-h{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:0;padding:14px 16px;min-height:56px}
+.acc-h .t{flex:1;font-family:var(--font-display);font-size:20px;line-height:1.15}
+.acc-h .b{font-size:12px;font-weight:800;background:var(--sky-soft);color:var(--sky);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.acc-h .chev{width:12px;height:12px;border-right:3px solid var(--muted);border-bottom:3px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px}
+.acc-h[aria-expanded="false"] .chev{transform:rotate(-45deg);margin:0 4px 0}
+.acc-b{padding:2px 16px 16px;border-top:1px dashed var(--line)}
+.acc-b>:first-child{margin-top:14px}
+
+/* ---------- Controls ---------- */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ctrl .seg{flex:1 1 220px;max-width:320px}
+.switch{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;min-height:44px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.switch input{width:22px;height:22px;accent-color:var(--sky)}
+
+/* ---------- Dresscode ---------- */
+.dress{display:grid;grid-template-columns:minmax(200px,260px) 1fr;gap:18px;align-items:start}
+.avatar{background:linear-gradient(180deg,#dcebfa,#f5f9ff);border-radius:16px;padding:8px;border:1px solid var(--line)}
+.avatar svg{display:block;width:100%;height:auto}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.legend li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 12px}
+.num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--torch);color:#fff;font-weight:800;font-size:14px;display:inline-grid;place-items:center}
+.legend b{display:block}
+.legend span.s{font-size:13px;color:var(--muted)}
+.mini{font-size:13px;color:var(--muted);margin:10px 0 0}
+.pants-pick{margin-top:12px}
+.pants-pick .seg{max-width:380px}
+.pill-rev{display:inline-block;background:var(--torch);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+
+/* ---------- Checklist ---------- */
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bar{flex:1;height:12px;background:var(--sky-soft);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--leaf));border-radius:999px;transition:width .25s}
+.prog b{font-size:14px;white-space:nowrap}
+.grp{margin-bottom:14px;border-radius:14px}
+.grp h3{font-size:16px;font-family:var(--font-body);font-weight:800;margin:0 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grp.opt{border:2px dashed #b7c6dc;padding:12px;background:repeating-linear-gradient(135deg,#f7faff,#f7faff 10px,#f1f6fd 10px,#f1f6fd 20px)}
+.badge{font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;letter-spacing:.02em}
+.badge.req{background:#fde6d0;color:#a4570b}
+.badge.opt{background:#e3e8f0;color:#4a5c7c}
+.badge.sp{background:#e1f3ea;color:#176b47}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:48px;cursor:pointer}
+.item input{width:24px;height:24px;margin-top:1px;accent-color:var(--leaf);flex:0 0 auto}
+.item .l{font-weight:700}
+.item .n{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.item input:checked + span .l{text-decoration:line-through;color:var(--muted)}
+.item.off label{opacity:.55}
+.qty{display:inline-block;background:var(--sky-soft);color:var(--sky);font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;margin-left:6px}
+.row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+/* ---------- Schedule ---------- */
+.arrive{background:#fff3e4;border:1px solid #f4cf9f;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700}
+.arrive b{color:#a4570b}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sched li{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.sched .tm{font-family:var(--font-display);font-size:22px;color:var(--torch);min-width:64px;font-variant-numeric:tabular-nums}
+.sched .ac{font-weight:700}
+.sched .og{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.rd{border-collapse:collapse;width:100%;min-width:420px;font-variant-numeric:tabular-nums}
+table.rd th{background:var(--ink);color:#fff;text-align:left;font-size:13px;padding:10px 12px;font-weight:800}
+table.rd td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.rd tr:nth-child(even) td{background:#f6f9fe}
+table.rd td.w{white-space:nowrap;font-weight:700}
+table.rd td.d{white-space:nowrap;color:var(--muted)}
+
+/* ---------- Tasks ---------- */
+.filters{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;display:grid;gap:12px;position:relative}
+.filters .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fl{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}
+.seg.wrap{flex-wrap:wrap}
+.seg.wrap button{flex:1 1 auto;padding:9px 10px;font-size:14px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--muted);font-weight:700}
+.stat b{color:var(--ink);font-size:18px;font-family:var(--font-display);font-weight:400;margin-right:4px}
+.aibox{background:#eaf6ff;border:2px solid #9ccdf1;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.aibox b{color:var(--sky)}
+.aibox p{margin:4px 0 0;font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--sky);border-radius:16px;margin-bottom:12px;padding:14px 16px}
+.card.k{border-left-color:var(--torch)}
+.card.done{opacity:.62}
+.card.done h3{text-decoration:line-through}
+.card .hd{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.card h3{font-size:20px;line-height:1.15}
+.dl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 8px}
+.dl .when{font-weight:800}
+.chip{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip.ind{background:#dcebfa;color:#1a5a9e}
+.chip.kel{background:#fde6d0;color:#a4570b}
+.chip.day{background:#ece8fa;color:#5a45a8}
+.chip.urg{background:#fbdce5;color:#a8203f}
+.chip.soon{background:#fde6d0;color:#a4570b}
+.chip.ok{background:#e1f3ea;color:#176b47}
+.chip.late{background:#e3e8f0;color:#4a5c7c}
+.out{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.out .ic{flex:0 0 auto;background:var(--ink);color:#fff;border-radius:10px;padding:3px 10px;font-size:12px;font-weight:800}
+.out p{margin:0}
+.diff{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:700;margin:8px 0}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#d6e1f0;display:block}
+.dots i.on{background:var(--torch)}
+.card .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.card .more{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.card .more h4{margin:12px 0 4px;font-size:14px}
+.card .more ul,.card .more ol{margin:4px 0;padding-left:20px}
+.card .more li{margin:3px 0}
+.linkrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.linkrow a,.linkrow button{display:inline-block;text-decoration:none;background:var(--sky-soft);color:var(--sky);border:0;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;min-height:40px}
+pre.copy{white-space:pre-wrap;word-break:break-word;background:#f3f7fd;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;margin:6px 0;user-select:all;-webkit-user-select:all}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;border:2px dashed var(--line);border-radius:16px}
+
+/* ---------- Home ---------- */
+.hello{background:linear-gradient(120deg,var(--ink),#1f4f8d);color:#fff;border-radius:18px;padding:18px 18px;margin-bottom:14px}
+.hello h2{font-size:26px;line-height:1.1}
+.hello p{margin:6px 0 0;opacity:.9;font-size:15px}
+.next{display:grid;gap:8px}
+.next a.nx{display:flex;gap:10px;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-weight:700;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-card{background:var(--bg);border-radius:12px;padding:12px}
+.mini-card h4{margin:0 0 6px;font-size:15px}
+.mini-card ul{margin:0;padding-left:18px}
+ul.pl,ol.pl{margin:6px 0;padding-left:20px}
+ul.pl li,ol.pl li{margin:4px 0}
+
+/* ---------- Chat ---------- */
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+.chat-log{padding:14px;display:flex;flex-direction:column;gap:12px;height:min(60vh,520px);overflow-y:auto;background:#f4f8fd}
+.msg{max-width:92%;padding:10px 14px;border-radius:16px;font-size:15px;word-wrap:break-word}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--sky);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg p{margin:0 0 6px}.msg p:last-child{margin-bottom:0}
+.msg ul,.msg ol{margin:4px 0 6px;padding-left:20px}
+.msg li{margin:2px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:none;background:#fff;border-top:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--sky-soft);color:var(--sky);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;min-height:38px}
+.composer{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
+.composer input{flex:1;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;min-height:48px;min-width:0}
+.composer input:focus{outline:none;border-color:var(--sky)}
+.composer button{border:0;background:var(--torch);color:#fff;font-weight:800;border-radius:12px;padding:0 18px;min-height:48px}
+.typing{display:inline-flex;gap:4px;padding:4px 0}
+.typing i{width:8px;height:8px;border-radius:50%;background:#9fb4d1;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+footer.foot{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+.foot .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.warn{background:#fff3e4;border:1px solid #f4cf9f;color:#7a4208;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw}
+
+.src{display:inline-block;background:#ece8fa;color:#5a45a8;font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;vertical-align:middle;letter-spacing:.02em}
+.extra{margin-top:12px;background:#f3efff;border:1px solid #d9d0f5;border-radius:12px;padding:10px 14px}
+.nobring{border:2px solid #f0b6c2;background:#fff5f7;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.nobring h3{font-size:16px;font-family:var(--font-body);font-weight:800;margin:0 0 6px;color:#a8203f;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nobring ul{margin:0;padding-left:20px}
+.nobring li{margin:3px 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.tiles button{background:var(--paper);border:1px solid var(--line);border-bottom:4px solid var(--torch);border-radius:14px;padding:12px;text-align:left;min-height:64px}
+.tiles b{display:block;font-family:var(--font-display);font-weight:400;font-size:19px}
+.tiles small{color:var(--muted);font-size:12px;font-weight:700}
+.lks{display:grid;gap:10px}
+.lk{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.lk div:first-child{flex:1 1 220px;min-width:0}
+.lk span{display:block;font-size:13px;color:var(--muted)}
+.lk-a{display:flex;gap:8px;flex-wrap:wrap}
+.lk-a a,.lk-a button{border:0;background:var(--sky-soft);color:var(--sky);font-weight:800;font-size:14px;border-radius:10px;padding:8px 14px;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.lk-a a{background:var(--torch);color:#fff}
+.igs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.igl{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+.igl span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.gen-in{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-bottom:12px}
+.gen-row{display:flex;gap:10px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.gen-row .gv{flex:1;min-width:0}
+.gen-row .fl{margin-bottom:0}
+@media (max-width:640px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .gen-in{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .dress{grid-template-columns:1fr}
+  .avatar{max-width:260px;margin:0 auto;width:100%}
+  .two{grid-template-columns:1fr}
+  .filters .grid2{grid-template-columns:1fr}
+  .top-in h1{font-size:19px}
+  .page-title h2{font-size:26px}
+  .sched .tm{font-size:20px;min-width:58px}
+}
+/* ---------- Apps Script: semua perangkat ---------- */
+html{-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
+button,a,input,label.switch{touch-action:manipulation}
+input,button{-webkit-appearance:none;appearance:none}
+input[type=checkbox]{-webkit-appearance:auto;appearance:auto}
+header.top{padding-top:calc(14px + env(safe-area-inset-top))}
+.top-in,.tabs-in,main,footer.foot{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
+#auth{min-height:100dvh}
+.splash{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:linear-gradient(160deg,#1d4f8f 0%,#2a74bd 55%,#e8801a 130%);color:#fff;font-weight:800}
+.splash p{margin:0}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.btn:disabled{opacity:.7}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;background:rgba(255,255,255,.16);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:#8ee0b3;display:block}
+.sync.busy i{background:#ffd27a}
+.sync.err i{background:#ff9bb0}
+.tabs-in button{display:flex;align-items:center;gap:8px}
+.tabs-in .ic{width:20px;height:20px;flex:0 0 auto}
+.tabs-in .lbl{display:none}
+.tgrid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+.tgrid .card{margin-bottom:0}
+@media (min-width:900px){ .tgrid{grid-template-columns:1fr 1fr} }
+@media (min-width:1100px){ .top-in,.tabs-in,main,footer.foot{max-width:1040px} }
+@media (max-width:720px){
+  nav.tabs{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:30;border-bottom:0;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(14,35,66,.10);padding-bottom:env(safe-area-inset-bottom)}
+  .tabs-in{padding:0;justify-content:space-between;overflow:visible}
+  .tabs-in button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:8px 2px 7px;min-height:58px;font-size:11px;border-bottom:0;border-top:3px solid transparent}
+  .tabs-in button[aria-current="page"]{border-top-color:var(--torch);border-bottom-color:transparent}
+  .tabs-in .lbl{display:block;line-height:1.1}
+  .tabs-in .lbl-l{display:none}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  footer.foot{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body.kbd nav.tabs{display:none}
+  body.kbd main{padding-bottom:24px}
+  .chat-log{height:min(52dvh,480px)}
+}
+@media (max-width:480px){ .sync .t{display:none} .sync{padding:8px} .who .nick{max-width:96px} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ====================== AUTH ====================== -->
+<div id="splash" class="splash" role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><p>Memuat…</p></div>
+<section id="auth" class="hidden" aria-label="Masuk atau daftar">
+  <div class="auth-card">
+    <div class="brand">
+      <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#17407a"/><path d="M26 8c4 7 9 10 9 18a9 9 0 0 1-18 0c0-5 3-7 5-11 1 3 2 4 4 5-1-4-1-8 0-12z" fill="#e8801a"/><path d="M26 22c2 3 4 4 4 7a4 4 0 0 1-8 0c0-3 3-4 4-7z" fill="#ffd27a"/><rect x="22" y="38" width="8" height="8" rx="2" fill="#ffffff"/></svg>
+      <div>
+        <h1>Leadership 101</h1>
+        <p class="tag">Raising The Torch of Competence</p>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="Pilih masuk atau daftar">
+      <button type="button" id="modeLogin" aria-pressed="true" data-act="auth-mode" data-v="login">Masuk</button>
+      <button type="button" id="modeSignup" aria-pressed="false" data-act="auth-mode" data-v="signup">Daftar</button>
+    </div>
+    <form id="authForm" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="nick">Nickname</label>
+        <input id="nick" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" placeholder="contoh: budi_k3">
+        <p class="hint" id="nickHint">Huruf, angka, titik, garis bawah. 3 sampai 20 karakter.</p>
+      </div>
+      <div class="field">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="off" maxlength="40" placeholder="minimal 4 karakter">
+      </div>
+      <label class="check"><input type="checkbox" id="showPw"> Tampilkan password</label>
+      <p class="err" id="authErr" role="alert" aria-live="polite"></p>
+      <button class="btn" type="submit" id="authSubmit">Masuk</button>
+    </form>
+    <div class="note-box">Akunmu tersimpan di server web ini, jadi nickname dan password yang sama bisa dipakai di HP, tablet, dan laptop. Jangan pakai password yang sama dengan akun lain. Lupa password? Minta admin web menghapus akunmu, lalu daftar ulang.</div>
+    <p class="warn hidden" id="memWarn" style="margin-top:12px">Browser ini menolak penyimpanan lokal, jadi kamu harus masuk lagi setiap membuka halaman.</p>
+  </div>
+</section>
+
+<!-- ====================== APP ====================== -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="top-in">
+      <div>
+        <h1>Leadership 101</h1>
+        <p class="sub">Raising The Torch of Competence · Pendamping Leaders</p>
+      </div>
+      <div class="who">
+        <span class="sync" id="syncSt" aria-live="polite"></span>
+        <span class="nick" id="whoNick"></span>
+        <button type="button" data-act="logout">Keluar</button>
+      </div>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Menu utama">
+    <div class="tabs-in" id="tabs"></div>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+  <footer class="foot">
+    <div class="row" id="footRow"></div>
+  </footer>
+</div>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* =========================================================
+   DATA DARI GUIDEBOOK
+   ========================================================= */
+const LINKS = {
+  peraturan:"https://drive.google.com/file/d/1jwLmefv2I3iIcRcdhRYY8iS-KIdQ5wwk/view?usp=drivesdk",
+  twibbon:"https://canva.link/kjttl6l68zpfzll",
+  nametag:"https://drive.google.com/drive/folders/1kpQYZkbyDvIlM0892nepnjHNRh2XNpeC",
+  mayasiLogo:"https://drive.google.com/drive/folders/1wUGd7ATS2NYUVxYODlvWaX9jHTVhuXLA",
+  filterD1:"https://drive.google.com/drive/folders/1-c40UOSPrI_-QYuUXVtQzLZPA5EJfGqM",
+  filterD2:"https://drive.google.com/drive/folders/1tQ0qd942mwUEzRVj02YLIV85kpKk3_ZO?usp=share_link",
+  formNilai:"https://docs.google.com/forms/d/e/1FAIpQLSe5foyNO0OeMQ9fiPF3fY4MHEQw7b1EGR6swr23P2ysBkA2Rw/viewform",
+  tplProposal:"https://docs.google.com/document/d/1GtaBmec8sOvGfWtfpBjgs9uo_cVGcTV2ayphTyRo2xg/edit?usp=drivesdk"
+};
+
+const IG = [
+  ["universitasciputra","Universitas Ciputra"],
+  ["studentcounciluc","Student Council UC"],
+  ["srbuc","Student Representative Board"],
+  ["uc_studentmentor","UC Student Mentor"],
+  ["leadership101.uc","Leadership 101 UC"],
+  ["mayasi.id","Mayasi"]
+];
+const NOBRING = [
+  "Segala jenis mainan (kartu, rubik, dll).",
+  "Rokok elektronik, rokok konvensional, dan rokok lainnya, termasuk korek api.",
+  "Minuman beralkohol dan obat-obatan terlarang (dilarang dibawa dan dikonsumsi).",
+  "Benda tajam (gunting, cutter, pisau, multi tool kit, dll) dilarang dibawa dan digunakan."
+];
+
+const COPY = {
+  tagIG:"#Leadership1012026UC #StudentCouncilUC #UniversitasCiputra #RaisingtheTorchofCompetence @universitasciputra @studentcounciluc @srbuc @uc_studentmentor @leadership101.uc @(ig mentor masing-masing)",
+  tagTT:"#Leadership1012026UC #StudentCouncilUC #UniversitasCiputra #RaisingtheTorchofCompetence @universitasciputra @(TikTok mentor masing-masing)",
+  tagMayasi:"@mayasi.id @(ig mentor masing-masing) #CEOMayasi",
+  caption:"Hi Everyone! 😁\nI am (nama lengkap) from (nama kelompok - nomor kelompok) ready to participate in Leadership 101 2026 : “Raising the Torch of Competence”. My purpose of joining Leadership 101 is because (alasan).\n\"The sign of a great leader is not how many followers you have, but how many leaders you create.\" — Mahatma Gandhi\nCrafting Leaders, Coloring Futures☀️\n#Leadership1012026UC #StudentCouncilUC #UniversitasCiputra #RaisingtheTorchofCompetence\nTAG: @universitasciputra @studentcounciluc @srbuc @uc_studentmentor @leadership101.uc @(ig mentor masing-masing)"
+};
+
+const DAYS = {
+  day1:{
+    id:"day1", label:"Day-1", sub:"Sabtu", date:"5 Desember 2026",
+    dress:[
+      {k:"tee", t:"Kaos UC"},
+      {k:"jas", t:"Jas almamater UC"},
+      {k:"pants", t:"Celana kain hitam"},
+      {k:"shoe", t:"Sepatu sneakers (siap kotor)"}
+    ],
+    hijabText:"Hijab berwarna hitam (bagi yang berhijab)",
+    gate:"07:00 – 08:00",
+    opening:["Doa Pembuka","Indonesia Raya","Hymne UC","Sambutan Wakil Ketua Pelaksana","Peraturan Peserta","Briefing All Day"],
+    dressExtra:{arrive:"Datang ke UC memakai kaos UC, jas almamater UC, celana kain hitam, hijab hitam (bagi yang berhijab), dan sepatu sneakers.",
+      rally:["Kaos UC atau kaos berwarna GELAP","Celana jeans, training, atau jogger berwarna GELAP, siap kotor"],
+      rules:["Pakaian yang dipakai tidak boleh tembus pandang.","Pakai kaos kaki dan sepatu yang siap kotor.","Bawa pakaian ganti yang bersih. Handuk kecil disarankan (opsional)."]},
+    links:[["Template name tag",LINKS.nametag],["Twibbon (Canva)",LINKS.twibbon],["Filter IG Day-1",LINKS.filterD1],["Folder logo Mayasi",LINKS.mayasiLogo]],
+    groups:[
+      {id:"wajib", title:"Wajib dibawa", kind:"req", items:[
+        {id:"nametag", l:"Nametag", n:"Tulis NAMA LENGKAP di atas dan NOMOR KELOMPOK - NAMA KELOMPOK di bawah, pakai spidol hitam dan huruf kapital. Ukuran 8 x 10,5 cm, tali merah."},
+        {id:"tumbler", l:"Tumbler"},
+        {id:"buku", l:"Buku (notes)"},
+        {id:"pulpen", l:"Pulpen"},
+        {id:"totebag", l:"Totebag"},
+        {id:"obat", l:"Obat-obatan pribadi & Kartu Kesehatan"},
+        {id:"makan", l:"Alat makan pribadi (bukan sekali pakai)"}
+      ]},
+      {id:"rally", title:"Barang Rally Games", kind:"req", items:[
+        {id:"sendok", l:"Sendok plastik", q:"1 per orang"},
+        {id:"sedotan", l:"Sedotan plastik", q:"2 per orang"},
+        {id:"mata", l:"Penutup mata", q:"minimal 3 per kelompok", n:"Dibawa bersama kelompok. Koordinasikan siapa yang membawa."},
+        {id:"jashujan", l:"Jas hujan", q:"1 per orang"}
+      ]},
+      {id:"khusus", title:"Khusus divisi", kind:"sp", pdd:true, items:[
+        {id:"laptop", l:"Laptop dengan aplikasi DaVinci Resolve", n:"Hanya untuk leaders yang memilih divisi PDD Documentation."}
+      ]},
+      {id:"opsional", title:"Opsional, boleh tidak dibawa", kind:"opt", items:[
+        {id:"ganti", l:"Pakaian ganti", n:"Kaos bebas dan celana panjang. PPT TM menganjurkan membawa pakaian ganti yang bersih."},
+        {id:"handuk", l:"Handuk", n:"PPT TM menyarankan handuk kecil."},
+        {id:"sandal", l:"Sandal jepit"},
+        {id:"flashdisk", l:"Flashdisk"}
+      ]}
+    ],
+    rundown:[
+      ["07:00","08:00","1:00","Registrasi"],
+      ["08:00","08:19","0:19","Opening"],
+      ["08:19","08:44","0:25","Introduction to LD101"],
+      ["08:44","10:24","1:40","EXPOSURE: Seminar 1 - CV ATS"],
+      ["10:24","10:35","0:11","Ice Breaking"],
+      ["10:35","10:41","0:06","Briefing Next Day"],
+      ["10:41","11:09","0:28","Mobilisasi"],
+      ["11:09","12:09","1:00","Ishoma"],
+      ["12:09","14:10","2:01","Workshop: Pembekalan Divisi Panitia"],
+      ["14:10","14:52","0:42","Mobilisasi Auditorium + Briefing Rally Games"],
+      ["14:52","15:17","0:25","Mobilisasi Parkiran"],
+      ["15:17","17:22","2:05","Rally Games"],
+      ["17:22","17:52","0:30","Clearing Area"]
+    ],
+    rdNote:"Jam di tabel mengikuti guidebook terbaru (Batch 1)."
+  },
+  day2:{
+    id:"day2", label:"Day-2", sub:"Minggu", date:"6 Desember 2026",
+    dress:[
+      {k:"tee", t:"Kemeja putih"},
+      {k:"jas", t:"Jas hitam"},
+      {k:"pants", t:"Celana formal kain hitam"},
+      {k:"shoe", t:"Sepatu formal hitam", sm:"Pria memakai pantofel, wanita memakai flat shoes"}
+    ],
+    hijabText:"Hijab berwarna hitam (bagi yang berhijab)",
+    groups:[
+      {id:"wajib", title:"Wajib dibawa", kind:"req", items:[
+        {id:"nametag", l:"Nametag"},
+        {id:"tumbler", l:"Tumbler"},
+        {id:"buku", l:"Buku (notes)"},
+        {id:"pulpen", l:"Pulpen"},
+        {id:"totebag", l:"Totebag"},
+        {id:"obat", l:"Obat-obatan pribadi & Kartu Kesehatan"},
+        {id:"makan", l:"Alat makan pribadi (bukan sekali pakai)"}
+      ]}
+    ],
+    rundown:[
+      ["13:00","14:00","1:00","Registrasi"],
+      ["14:00","14:13","0:13","Opening"],
+      ["14:13","15:38","1:25","Seminar 2 - Stress Management"],
+      ["15:38","15:41","0:03","Briefing Mobilisasi"],
+      ["15:41","16:31","0:50","Mobilisasi"],
+      ["16:31","17:41","1:10","Study Case"],
+      ["17:41","18:06","0:25","Mobilisasi"],
+      ["18:06","19:06","1:00","Awarding"],
+      ["19:06","19:12","0:06","Pengisian Form Feedback"],
+      ["19:12","19:20","0:08","Closing + Doa Penutup"],
+      ["19:20","19:45","0:25","Clearing Area"]
+    ],
+    rdNote:"Jam di tabel mengikuti guidebook terbaru (Batch 1).",
+    gate:"13:00 – 14:00",
+    links:[["Filter IG Day-2",LINKS.filterD2],["Form penilaian kelompok lain",LINKS.formNilai],["Template proposal",LINKS.tplProposal]]
+  }
+};
+
+/* ease: 1 paling mudah ... 5 paling berat (estimasi, bukan dari panitia) */
+const TASKS = [
+  {id:"twibbon", title:"Twibbon Instagram", day:"Sebelum Day-1", type:"individu", due:"2026-12-03T18:00:00+07:00",
+   out:"Postingan", outLabel:"Postingan Instagram, 2 slide",
+   summary:"Unggah 1 postingan Instagram berisi 2 slide: foto pribadi dengan twibbon, lalu foto bersama kelompok.",
+   ease:1, ai:"none",
+   steps:["Buka link twibbon di Canva.","Siapkan foto pribadi setengah badan, muka jelas tanpa masker, pakaian rapi dan sopan.","Pasang foto ke twibbon (ukuran foto menyesuaikan twibbon). Ini slide pertama.","Siapkan foto bersama kelompok untuk slide kedua.","Pastikan Instagram tidak private, lalu unggah 2 slide.","Salin caption template, isi nama lengkap, nama dan nomor kelompok, serta alasanmu, lalu tag semua akun termasuk IG mentor."],
+   rules:["Instagram WAJIB dibuka untuk umum.","Tugas INDIVIDU dan WAJIB.","Maksimal upload Kamis, 3 Desember 2026 pukul 18:00 WIB.","Slide 1: foto pribadi, muka jelas (tidak boleh tertutup masker), pakaian rapi dan sopan, minimal setengah badan.","Slide 2: foto bersama kelompok."],
+   links:[{l:"Link twibbon",u:LINKS.twibbon}], copy:[{l:"Salin caption lengkap",k:"caption"}]},
+
+  {id:"mayasi", title:"Campaign Mayasi", day:"Day-1", type:"kelompok", due:"2026-12-05T08:00:00+07:00",
+   out:"Video", outLabel:"Video kreatif 30 detik sampai 1 menit",
+   summary:"Buat 1 video campaign kreatif untuk produk Mayasi, unggah di Instagram dengan fitur collab seluruh anggota kelompok.",
+   ease:5, ai:"script",
+   steps:["Rapatkan kelompok: tentukan konsep dan siapa mengerjakan apa (naskah, rekam, edit, unggah).","Beli minimal 1 produk Mayasi untuk kelompok.","Tulis naskah 30 detik sampai 1 menit dengan unsur promosi produk.","Rekam dan edit. Cantumkan logo Mayasi, Universitas Ciputra, Student Council, Student Representative Board, dan Mentoring Department.","Follow @mayasi.id. Unggah di Instagram dengan collab ke semua anggota, tag Mayasi dan mentor, pakai #CEOMayasi.","Screenshot video yang sudah terunggah dan kumpulkan di E-Learn sebelum deadline."],
+   rules:["Video dibuat KELOMPOK, minimal 30 detik dan maksimal 1 menit. Boleh horizontal atau vertikal.","Diunggah ke Instagram dan WAJIB collab dengan anggota kelompok. Akun tidak boleh private.","WAJIB membeli produk Mayasi minimal 1 per kelompok.","Konsep bebas, tetapi harus ada unsur promosi produk Mayasi. Tidak mengandung unsur SARA.","Contoh konsep (hanya contoh): mini vlog, comedy/sketch, day in my life, review produk, storytelling, edukasi ringan, creative advertisement.","WAJIB follow @mayasi.id, mention/tag Mayasi dan mentor di caption atau video, dan pakai hashtag #CEOMayasi.","Video tidak boleh dihapus sampai 1 Januari 2027 pukul 23.59 WIB.","Pengumpulan di E-Learn berupa screenshot video yang sudah diunggah.","Kategori Awarding \"Best Content\" mendapat hadiah Rp150.000.","Catatan: PPT TM menulis deadline \"Senin, 5 Desember\", tetapi 5 Desember 2026 jatuh pada Sabtu dan guidebook menulis Sabtu pukul 08.00 WIB. Yang dipakai: guidebook."],
+   links:[{l:"Folder logo",u:LINKS.mayasiLogo},{l:"Profil @mayasi.id",u:"https://www.instagram.com/mayasi.id/"}], copy:[{l:"Salin tag Mayasi",k:"tagMayasi"}]},
+
+  {id:"proposal", title:"Study Case: Proposal", day:"Day-2", type:"kelompok", due:"2026-12-07T12:00:00+07:00",
+   out:"Dokumen", outLabel:"Proposal PDF",
+   summary:"Analisis masalah kepanitiaan di Universitas Ciputra, lalu rancang solusi berupa proposal program kerja kreatif.",
+   ease:5, ai:"doc",
+   steps:["Terima study case (diberikan H-1), baca bersama, tentukan masalah kepanitiaan yang diangkat.","Rancang solusi berupa acara, kegiatan, program, atau proyek yang inovatif dan interaktif. Jangan webinar atau seminar.","Isi template proposal: konsep, tujuan, mekanisme, indikator keberhasilan.","Pakai Times New Roman 12, ekspor ke PDF, beri nama file sesuai format.","Cek final bersama sebelum Senin, 7 Desember pukul 12.00 WIB. Proposal hanya boleh dikumpulkan 1 kali tanpa revisi, oleh 1 perwakilan kelompok."],
+   rules:["Isi: identifikasi masalah kepanitiaan (inovasi, job description, problem solving, komunikasi antar-divisi) dan solusi program kerja kreatif.","Program kerja harus inovatif, tidak monoton, dan DILARANG mengulang kegiatan umum seperti webinar atau seminar.","Font Times New Roman, ukuran 12. Format .pdf.","Nama file: LD101_BATCH1_PROPOSAL_Nama Study Case_Nomor Kelompok_Nama Kelompok","Pakai Template Proposal StudyCase LD101 2026-2027.","Dikumpulkan 1x lewat E-LEARN tanpa revisi. Cukup 1 perwakilan kelompok.","Deadline: Senin, 7 Desember 2026 pukul 12.00 WIB.","TM: Pengumpulan hanya dilakukan oleh satu anggota melalui forum pengumpulan di E-Learn.","TM: Format proposal sesuai template yang telah disediakan.","Catatan: deadline proposal berbeda dari PPT (PPT tetap Sabtu, 5 Desember 2026 pukul 20.00 WIB). PPT TM masih menulis proposal Sabtu 5 Desember 20.00, tetapi yang dipakai guidebook terbaru."],
+   links:[{l:"Template proposal",u:LINKS.tplProposal}], copy:[]},
+
+  {id:"ppt", title:"Study Case: PowerPoint", day:"Day-2", type:"kelompok", due:"2026-12-05T20:00:00+07:00",
+   out:"Dokumen", outLabel:"Presentasi PDF, maksimal 15 slide",
+   summary:"Buat slide ringkas berisi hasil diskusi kelompok: masalah, solusi, dan rancangan acara atau program.",
+   ease:4, ai:"doc",
+   steps:["Susun 7 bagian wajib: judul dan identitas tim, latar belakang masalah, rumusan masalah dan tujuan, solusi, deskripsi solusi, mekanisme dan timeline (opsional), kesimpulan.","Cantumkan data pendukung beserta referensinya di bagian latar belakang.","Buat singkat dan ringkas, maksimal 15 slide, font mudah dibaca.","Ekspor ke PDF, beri nama file sesuai format, kumpulkan 1x lewat E-Learn oleh 1 perwakilan."],
+   rules:["Font bebas dan mudah dibaca. Maksimal 15 slide. Format .pdf.","Nama file: LD101_BATCH1_PPT_Nama Study Case_Nomor Kelompok_Nama Kelompok","Berisi hasil diskusi kelompok. Solusi harus bisa mengatasi kasus di Universitas Ciputra, bentuknya acara atau program (detail konsep, tujuan, target peserta).","Wajib 7 bagian: (1) Judul dan Identitas Tim, (2) Latar Belakang Masalah, (3) Rumusan Masalah dan Tujuan, (4) Solusi, (5) Deskripsi Solusi, (6) Mekanisme dan Timeline (opsional, Gantt chart atau tabel rundown), (7) Kesimpulan.","Dikumpulkan 1x tanpa revisi. Cukup 1 perwakilan kelompok.","Deadline: Sabtu, 5 Desember 2026 pukul 20.00 WIB.","Terlambat: nilai dikurangi dan presentasi tanpa PPT (lisan). Salah bentuk file atau format: nilai dikurangi.","TM: Pengumpulan hanya diwakilkan oleh 1 anggota melalui forum pengumpulan."],
+   links:[], copy:[]},
+
+  {id:"cv", title:"Insight Materi CV ATS", day:"Day-1", type:"individu", due:"2026-12-05T22:00:00+07:00",
+   out:"Dokumen", outLabel:"CV, PDF minimal 1 halaman",
+   summary:"Buat dokumen berisi perkenalan diri, deskripsi kepribadian, keahlian, dan pilihan workshop divisi yang kamu ikuti.",
+   ease:3, ai:"doc",
+   steps:["Catat inti materi seminar CV ATS saat Day-1.","Susun isi: perkenalan diri, deskripsi kepribadian, keahlian, pilihan workshop divisi, mengikuti struktur CV ATS dari narasumber.","Tata sederhana (satu kolom, font standar, judul bagian jelas) supaya ramah ATS. Ini saran umum, bukan aturan dari panitia.","Ekspor PDF minimal 1 halaman, beri nama file sesuai format.","Unggah di formulir penugasan E-Learn."],
+   rules:["Memuat perkenalan diri, deskripsi kepribadian, keahlian yang dimiliki, serta pilihan workshop divisi yang diikuti.","Dikerjakan secara INDIVIDU. Minimal 1 halaman, format PDF.","Nama file: Nama Kelompok_Nama Peserta_CV ATS (contoh: Kelompok 1_Budi Santoso_CV ATS).","Deadline: Sabtu, 5 Desember pukul 22.00 WIB, diunggah ke formulir penugasan di E-Learn.","TM: Susun CV ATS sesuai ketentuan dan struktur materi yang disampaikan narasumber pada sesi CV ATS Day 1."],
+   links:[], copy:[]},
+
+  {id:"rally", title:"Refleksi Rally Games", day:"Day-1", type:"individu", due:"2026-12-05T22:00:00+07:00",
+   out:"Video", outLabel:"Video Instagram Story, minimal 30 detik",
+   summary:"Rekam video refleksi setengah badan tentang yang kamu dapat dari rally games dan value leadership yang paling bisa diterapkan.",
+   ease:2, ai:"script",
+   steps:["Ingat kembali rally games, pilih 1 value leadership yang paling bisa diterapkan beserta alasannya.","Tulis poin singkat: apa yang didapat, value yang dipilih, contoh penerapannya.","Unduh filter Leadership 101 dari folder drive.","Rekam setengah badan (muka sampai dada), minimal 30 detik, pakai filter.","Unggah ke Instagram Story akun utama (first account) dengan hashtag dan tag lengkap.","Screenshot story dan unggah ke E-Learn. Story hilang setelah 24 jam, jadi screenshot sebelum itu."],
+   rules:["Video refleksi di Instagram Story (WAJIB first account). INDIVIDU.","WAJIB menunjukkan separuh badan (dari muka sampai dada).","Isi: apa saja yang didapat selama rally games dan value leadership apa yang paling dapat diimplementasikan.","Durasi minimal 30 detik. Wajib memakai filter Leadership 101.","WAJIB mencantumkan hashtag dan tag.","Deadline: Sabtu, 5 Desember pukul 22.00 WIB. Bukti screenshot story diunggah di E-Learn."],
+   links:[{l:"Filter IG Day-1",u:LINKS.filterD1}], copy:[{l:"Salin hashtag dan tag",k:"tagIG"}]},
+
+  {id:"workshop", title:"Refleksi Workshop Divisi", day:"Day-1", type:"individu", due:"2026-12-05T22:00:00+07:00",
+   out:"Video", outLabel:"Video TikTok, minimal 1 menit",
+   summary:"Rekam video refleksi setengah badan tentang yang dipelajari di workshop divisi, lengkap dengan dokumentasi sesi.",
+   ease:3, ai:"script",
+   steps:["Kumpulkan dokumentasi selama workshop: hasil karya, selfie saat praktik, atau video simulasi.","Tulis poin: apa yang kamu pelajari di sesi workshop divisi.","Rekam setengah badan (muka sampai dada) dan gabungkan dengan dokumentasi, minimal 1 menit.","Unggah ke TikTok akun utama (first account) dengan hashtag dan tag.","Screenshot buktinya dan unggah ke E-Learn."],
+   rules:["Video refleksi di TikTok (WAJIB first account). INDIVIDU.","WAJIB menunjukkan separuh badan (dari muka sampai dada).","Isi: apa yang dipelajari selama sesi workshop divisi, serta dokumentasi (hasil karya, selfie waktu praktik, video waktu simulasi, dll.).","Durasi minimal 1 menit.","WAJIB mencantumkan hashtag dan tag (termasuk TikTok mentor).","Deadline: Sabtu, 5 Desember 2026 pukul 22:00 WIB. Bukti screenshot diunggah di E-Learn."],
+   links:[], copy:[{l:"Salin hashtag dan tag",k:"tagTT"}]},
+
+  {id:"nilai", title:"Penilaian Kelompok Lain", day:"Day-2", type:"individu", due:null, dueText:"Minggu, 6 Desember 2026, di akhir sesi presentasi (jam tidak tercantum)",
+   out:"Formulir", outLabel:"Google Form + screenshot bukti",
+   summary:"Isi penilaian untuk kelompok lain lewat Google Form (BATCH 1), lalu kumpulkan screenshot bukti pengisian di E-Learn.",
+   ease:1, ai:"none",
+   steps:["Simak presentasi semua kelompok tanpa memegang HP.","Di akhir sesi presentasi, buka Google Form (link atau QR Code).","Isi penilaian untuk setiap kelompok.","Screenshot bukti pengisian dan kumpulkan di E-Learn."],
+   rules:["Mengisi penilaian kelompok lain di Google Form, secara individu (BATCH 1).","HP dilarang dipakai selama presentasi. HP hanya untuk mengisi Google Form di akhir sesi.","Screenshot bukti pengisian dikumpulkan di E-Learn.","Dikerjakan di akhir sesi presentasi Day-2 (Minggu, 6 Desember 2026). Guidebook tidak mencantumkan batas jam khusus, tanyakan ke panitia bila perlu."],
+   links:[{l:"Buka Google Form",u:LINKS.formNilai}], copy:[]},
+
+  {id:"evaluasi", title:"Rangkuman Evaluasi Presentasi", day:"Day-2", type:"individu", due:"2026-12-07T12:00:00+07:00",
+   out:"Dokumen", outLabel:"Rangkuman PDF, minimal 1 halaman A4",
+   summary:"Tulis rangkuman komentar yang kamu dapat saat presentasi study case beserta solusinya.",
+   ease:2, ai:"doc",
+   steps:["Catat komentar dan pertanyaan juri atau audiens segera setelah sesi presentasi.","Untuk tiap komentar, tulis solusi atau perbaikannya.","Atur format: Times New Roman 12, spasi 1,15, justify, margin kiri 4 cm, atas 3 cm, kanan 3 cm, bawah 3 cm, kertas A4.","Ekspor PDF, beri nama file sesuai format, unggah ke E-Learn."],
+   rules:["Dikerjakan secara INDIVIDU. Menjelaskan komentar yang didapat saat presentasi dan solusinya.","Font Times New Roman, ukuran 12, spasi 1,15, rata kanan-kiri (justify).","Margin: kiri 4 cm, atas 3 cm, kanan 3 cm, bawah 3 cm. Minimal 1 halaman kertas A4.","Format .pdf. Nama file: Nomor Kelompok_Nama Kelompok_Nama Lengkap","Pengumpulan di E-Learn. Deadline: Senin, 7 Desember 2026 pukul 12:00 WIB."],
+   links:[], copy:[]},
+
+  {id:"poster", title:"Poster Stress Management", day:"Day-2", type:"individu", due:"2026-12-07T12:00:00+07:00",
+   out:"Desain", outLabel:"Poster digital PDF, minimal 1 halaman A4",
+   summary:"Rangkum materi seminar Stress Management dalam satu poster digital yang dibuat semenarik mungkin.",
+   ease:3, ai:"doc",
+   steps:["Rangkum materi seminar jadi poin-poin inti.","Rancang poster A4 (landscape atau portrait) dengan desain menarik.","Ekspor ke PDF dan beri nama file: Nomor Kelompok_Nama Kelompok_Nama Lengkap_Poster.","Unggah di E-Learn sebelum Senin 7 Des 12:00."],
+   rules:["Poster berbentuk digital, memuat rangkuman materi seminar Stress Management, desain semenarik mungkin.","Dikerjakan secara INDIVIDU. Minimal 1 halaman A4, landscape atau portrait.","Pengumpulan berupa PDF. Nama file: Nomor Kelompok_Nama Kelompok_Nama Lengkap_Poster","Deadline: Senin, 7 Desember 2026 pukul 12:00 WIB.","Di guidebook tertulis juga \"upload bukti screenshot story\" di bagian ini, kemungkinan salah salin. Pastikan ke panitia."],
+   links:[], copy:[]},
+
+  {id:"refleksi2", title:"Refleksi Keseluruhan Day-2", day:"Day-2", type:"individu", due:"2026-12-07T12:00:00+07:00",
+   out:"Video", outLabel:"Video Instagram Story, minimal 30 detik",
+   summary:"Rekam video refleksi setengah badan tentang yang kamu dapat selama Leadership 101 Day-2, termasuk pelajaran dari storyline \"The Last Flame\".",
+   ease:2, ai:"script",
+   steps:["Tulis poin: apa saja yang kamu dapat selama Day-2 dan pelajaran dari storyline \"The Last Flame\".","Unduh filter Leadership 101 versi Day-2.","Rekam setengah badan (muka sampai dada), minimal 30 detik, pakai filter.","Unggah ke Instagram Story akun utama dengan hashtag dan tag, screenshot, lalu unggah ke E-Learn."],
+   rules:["Video refleksi di Instagram Story (WAJIB first account). INDIVIDU.","WAJIB menunjukkan separuh badan (dari muka sampai dada).","Jelaskan apa saja yang didapat selama Leadership 101 \"Raising the Torch of Competence\" Day 2.","Durasi minimal 30 detik. Wajib memakai filter Leadership 101.","WAJIB mencantumkan hashtag dan tag.","Deadline: Senin, 7 Desember 2026 pukul 12:00 WIB. Bukti screenshot di story diunggah ke E-Learn.","TM: Jelaskan juga apa saja pelajaran yang bisa diambil dari storyline \"The Last Flame\"."],
+   links:[{l:"Filter IG Day-2",u:LINKS.filterD2}], copy:[{l:"Salin hashtag dan tag",k:"tagIG"}]}
+];
+
+const AI_NOTE = {
+  doc:"Pakai AI boleh, maksimal 30%, dan dicek dengan AI checker Turnitin. Pakai untuk ide dan kerangka, tulis isi akhirnya dengan kata-katamu sendiri.",
+  script:"Naskah boleh dibantu AI (maksimal 30%, dicek Turnitin). Isi refleksi tetap harus dari pengalamanmu sendiri.",
+  none:""
+};
+
+/* =========================================================
+   PENYIMPANAN: cache di perangkat + sinkron ke server (Google Sheet)
+   ========================================================= */
+const mem = {};
+let persistent = true;
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v===null ? (k in mem ? mem[k] : null) : v; }catch(e){ persistent=false; return k in mem ? mem[k] : null; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k,v); }catch(e){ persistent=false; } },
+  del(k){ delete mem[k]; try{ localStorage.removeItem(k); }catch(e){ persistent=false; } }
+};
+function readJSON(k,fb){ try{ const v=store.get(k); return v? JSON.parse(v) : fb; }catch(e){ return fb; } }
+function writeJSON(k,v){ store.set(k, JSON.stringify(v)); }
+
+const TOKEN_KEY = "ld101_token", NICK_KEY = "ld101_nick", DISP_KEY = "ld101_disp", CACHE_PREFIX = "ld101_c_";
+
+const defaults = () => ({ gender:"cowok", hijab:false, pants:"jeans", pdd:false,
+  checks:{day1:{},day2:{}}, done:{}, prof:{nama:"",nomor:"",kelompok:"",studycase:""}, sort:"deadline", ftype:"semua", hideDone:false, chat:[] });
+
+let session = null;   // {nick, display, token}
+let data = null;
+const ui = { tab:"ringkasan", closed:{}, open:{}, confirmDelete:false };
+
+/* ----- komunikasi dengan Apps Script ----- */
+function hasServer(){ return !!(window.google && google.script && google.script.run); }
+function rpc(action, payload){
+  return new Promise((resolve,reject)=>{
+    if(!hasServer()){ reject(new Error("no-server")); return; }
+    try{
+      google.script.run.withSuccessHandler(r=>resolve(r)).withFailureHandler(e=>reject(e)).api(Object.assign({action}, payload||{}));
+    }catch(e){ reject(e); }
+  });
+}
+
+/* ----- sinkronisasi ----- */
+let syncTimer = null, syncing = false, dirty = false, lastServerUpdated = 0, lastPull = 0;
+function setSync(st){
+  const el = document.getElementById("syncSt"); if(!el) return;
+  const m = { saved:["Tersimpan","ok"], saving:["Menyimpan","busy"], offline:["Belum tersimpan","err"] }[st] || ["",""];
+  el.className = "sync " + m[1];
+  el.innerHTML = `<i aria-hidden="true"></i><span class="t">${m[0]}</span>`;
+  el.title = m[0];
+}
+function payloadJSON(){
+  const d = Object.assign({}, data);
+  delete d.chat; delete d._m; delete d._dirty;
+  return JSON.stringify(d);
+}
+function writeCache(){ if(session) writeJSON(CACHE_PREFIX+session.nick, data); }
+function saveLocal(){ writeCache(); }
+function saveData(){
+  if(!session) return;
+  data._m = Date.now(); data._dirty = true; dirty = true;
+  writeCache(); setSync("saving");
+  clearTimeout(syncTimer); syncTimer = setTimeout(flush, 700);
+}
+async function flush(){
+  if(!session || !dirty || syncing) return;
+  syncing = true; dirty = false;
+  let failed = false;
+  try{
+    const r = await rpc("save", {token:session.token, data:payloadJSON()});
+    if(r && r.ok){ lastServerUpdated = r.updated || lastServerUpdated; if(!dirty){ data._dirty = false; writeCache(); } }
+    else if(r && r.expired){ syncing = false; sessionExpired(); return; }
+    else { failed = true; }
+  }catch(e){ failed = true; }
+  syncing = false;
+  if(failed){ dirty = true; setSync("offline"); clearTimeout(syncTimer); syncTimer = setTimeout(flush, 8000); }
+  else if(dirty){ setSync("saving"); clearTimeout(syncTimer); syncTimer = setTimeout(flush, 700); }
+  else setSync("saved");
+}
+function safeJSON(t){ try{ return JSON.parse(t); }catch(e){ return null; } }
+function applyLoaded(nick, serverJson, serverUpdated, preferCache){
+  const cache = readJSON(CACHE_PREFIX+nick, null);
+  const srv = serverJson ? safeJSON(serverJson) : null;
+  const useCache = !!cache && (preferCache || (cache._dirty && (!srv || (cache._m||0) > (serverUpdated||0))));
+  const picked = useCache ? cache : srv;
+  data = Object.assign(defaults(), picked || {});
+  data.checks = Object.assign({day1:{},day2:{}}, data.checks||{});
+  data.prof = Object.assign({nama:"",nomor:"",kelompok:"",studycase:""}, data.prof||{});
+  data.chat = (cache && Array.isArray(cache.chat)) ? cache.chat : [];
+  lastServerUpdated = serverUpdated || 0;
+  if(useCache && cache._dirty){ dirty = true; clearTimeout(syncTimer); syncTimer = setTimeout(flush, 1200); }
+}
+async function pullLatest(){
+  if(!session || dirty || syncing || Date.now()-lastPull < 20000) return;
+  lastPull = Date.now();
+  try{
+    const r = await rpc("me", {token:session.token});
+    if(r && r.expired){ sessionExpired(); return; }
+    if(r && r.ok && !dirty && (r.updated||0) > lastServerUpdated){
+      const chat = data.chat;
+      applyLoaded(session.nick, r.data, r.updated);
+      data.chat = chat; writeCache();
+      const typing = document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+      if(!typing){ renderView(); }
+      setSync("saved");
+    }
+  }catch(e){ /* diam saja, coba lagi nanti */ }
+}
+document.addEventListener("visibilitychange", ()=>{
+  if(document.visibilityState==="hidden"){ if(dirty) flush(); }
+  else pullLatest();
+});
+window.addEventListener("pagehide", ()=>{ if(dirty) flush(); });
+window.addEventListener("online", ()=>{ if(dirty) flush(); });
+
+/* =========================================================
+   AUTH
+   ========================================================= */
+const normNick = s => s.trim().toLowerCase();
+const nickOk = s => /^[a-z0-9._-]{3,20}$/.test(s);
+
+let authMode = "login";
+function setAuthMode(m){
+  authMode = m;
+  document.getElementById("modeLogin").setAttribute("aria-pressed", m==="login");
+  document.getElementById("modeSignup").setAttribute("aria-pressed", m==="signup");
+  document.getElementById("authSubmit").textContent = m==="login" ? "Masuk" : "Buat akun";
+  document.getElementById("pw").setAttribute("autocomplete", m==="login" ? "current-password" : "new-password");
+  document.getElementById("authErr").textContent = "";
+}
+let authBusy = false;
+async function submitAuth(ev){
+  ev.preventDefault();
+  if(authBusy) return;
+  const errEl = document.getElementById("authErr"), btn = document.getElementById("authSubmit");
+  const raw = document.getElementById("nick").value;
+  const pw = document.getElementById("pw").value;
+  const nick = normNick(raw);
+  errEl.textContent = "";
+  if(!nickOk(nick)){ errEl.textContent = "Nickname 3 sampai 20 karakter: huruf, angka, titik, garis bawah, atau strip."; return; }
+  if(pw.length < 4){ errEl.textContent = "Password minimal 4 karakter."; return; }
+  authBusy = true; btn.disabled = true; btn.textContent = "Memproses…";
+  try{
+    const r = await rpc(authMode==="signup" ? "signup" : "login", {nick, pw, display: raw.trim()});
+    if(!r || !r.ok){ errEl.textContent = (r && r.error) || "Gagal masuk. Coba lagi."; }
+    else startSession(r);
+  }catch(e){
+    errEl.textContent = hasServer()
+      ? "Tidak bisa terhubung ke server. Periksa internet lalu coba lagi."
+      : "Halaman ini harus dibuka lewat link web app dari panitia (Google Apps Script).";
+  }finally{
+    authBusy = false; btn.disabled = false; btn.textContent = authMode==="login" ? "Masuk" : "Buat akun";
+  }
+}
+function startSession(r){
+  session = { nick:r.nick, display:r.display || r.nick, token:r.token };
+  store.set(TOKEN_KEY, r.token); store.set(NICK_KEY, r.nick); store.set(DISP_KEY, session.display);
+  dirty = false;
+  applyLoaded(r.nick, r.data, r.updated, false);
+  document.getElementById("pw").value = "";
+  ui.tab = "ringkasan"; ui.closed = {}; ui.open = {}; ui.confirmDelete = false;
+  showApp();
+  setSync(dirty ? "saving" : "saved");
+}
+function clearLocal(keepCache){
+  const nick = session ? session.nick : null;
+  store.del(TOKEN_KEY); store.del(NICK_KEY); store.del(DISP_KEY);
+  if(nick && !keepCache) store.del(CACHE_PREFIX+nick);
+  session = null; data = null; dirty = false; clearTimeout(syncTimer);
+}
+async function logout(){
+  if(session && dirty){ try{ await flush(); }catch(e){} }
+  const token = session && session.token;
+  const keep = dirty;
+  if(token) rpc("logout", {token}).catch(()=>{});
+  clearLocal(keep);
+  showAuth();
+}
+function sessionExpired(){
+  clearLocal(true);
+  showAuth();
+  document.getElementById("authErr").textContent = "Sesi berakhir. Silakan masuk lagi.";
+}
+async function deleteAccount(){
+  try{
+    const r = await rpc("deleteAccount", {token:session.token});
+    if(!r || !r.ok){ toast((r && r.error) || "Gagal menghapus akun."); ui.confirmDelete=false; renderFoot(); return; }
+  }catch(e){ toast("Tidak bisa terhubung ke server."); ui.confirmDelete=false; renderFoot(); return; }
+  clearLocal(false);
+  showAuth();
+}
+function showSplash(on){ document.getElementById("splash").classList.toggle("hidden", !on); }
+function showAuth(){
+  showSplash(false);
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("auth").classList.remove("hidden");
+  document.getElementById("memWarn").classList.toggle("hidden", persistent);
+  setAuthMode("login");
+}
+function showApp(){
+  showSplash(false);
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("whoNick").textContent = session.display;
+  renderTabs(); renderView(); renderFoot();
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   UTIL
+   ========================================================= */
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MONTHS = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const DAYN = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+function wib(iso){ // kembalikan komponen waktu WIB
+  const t = new Date(iso).getTime() + 7*3600*1000;
+  const d = new Date(t);
+  return { dow:DAYN[d.getUTCDay()], d:d.getUTCDate(), m:MONTHS[d.getUTCMonth()], y:d.getUTCFullYear(),
+    hh:String(d.getUTCHours()).padStart(2,"0"), mm:String(d.getUTCMinutes()).padStart(2,"0") };
+}
+function fmtDue(t){ if(!t.due) return t.dueText; const w=wib(t.due); return `${w.dow}, ${w.d} ${w.m} ${w.y} · ${w.hh}:${w.mm} WIB`; }
+function countdown(t){
+  if(!t.due) return {txt:"Jam belum ditentukan", cls:"late"};
+  const diff = new Date(t.due).getTime() - Date.now();
+  if(diff < 0) return {txt:"Sudah lewat", cls:"late"};
+  const h = diff/3600000;
+  if(h < 1) return {txt:"Kurang dari 1 jam lagi", cls:"urg"};
+  if(h < 24) return {txt:`${Math.floor(h)} jam lagi`, cls:"urg"};
+  const dd = Math.floor(h/24);
+  return {txt:`${dd} hari lagi`, cls: dd<=2 ? "urg" : dd<=7 ? "soon" : "ok"};
+}
+function minus15(hm){ const [h,m]=hm.split(":").map(Number); let t=h*60+m-15; if(t<0) t+=1440; return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); }
+function toast(msg){
+  const el=document.getElementById("toast"); el.textContent=msg; el.classList.remove("hidden");
+  clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.add("hidden"),2200);
+}
+async function writeClip(text){
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; } }catch(e){ /* coba cara lain */ }
+  try{
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly","");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  }catch(e){ return false; }
+}
+async function copyText(k){
+  const txt = COPY[k]; if(!txt) return;
+  if(await writeClip(txt)) toast("Tersalin");
+  else { toast("Browser menolak menyalin. Tekan lama teks yang tampil lalu salin."); ui.open["copy-"+k]=true; renderView(); }
+}
+function dueSort(a,b){
+  const x = a.due ? new Date(a.due).getTime() : Infinity;
+  const y = b.due ? new Date(b.due).getTime() : Infinity;
+  return x-y;
+}
+
+/* =========================================================
+   KOMPONEN
+   ========================================================= */
+function acc(id, title, badge, body, defaultOpen=true){
+  const closed = (id in ui.closed) ? ui.closed[id] : !defaultOpen;
+  return `<section class="acc" data-acc="${id}">
+    <button type="button" class="acc-h" data-act="acc" data-id="${id}" aria-expanded="${!closed}" aria-controls="b-${id}">
+      <span class="t">${title}</span>${badge?`<span class="b">${badge}</span>`:""}<span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="b-${id}" ${closed?"hidden":""}>${body}</div>
+  </section>`;
+}
+function segBtns(act, current, opts){
+  return opts.map(([v,l])=>`<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${current===v}">${l}</button>`).join("");
+}
+
+/* ---------- Avatar ---------- */
+function avatarSVG(gender, dayId, hijab, pants, marks){
+  const f = gender==="cewek", d1 = dayId==="day1", cx=120, half = f?38:44;
+  const L=cx-half, R=cx+half;
+  const skin="#e9b98f", hair="#2a1f18";
+  const jacket = d1 ? "#1f4a8c" : "#17171c";
+  const jEdge = d1 ? "#f0a030" : "#3a3a44";
+  const tee = d1 ? "#f7f7f2" : "#ffffff";
+  const jeans = false;
+  const pantsFill = jeans ? "#2c3446" : "#121214";
+  const hj = f && hijab;
+  let s = `<svg viewBox="0 0 240 455" role="img" aria-label="Ilustrasi dresscode ${d1?"Day-1":"Day-2"} untuk ${f?"perempuan":"laki-laki"}">`;
+  s += `<ellipse cx="120" cy="443" rx="72" ry="7" fill="rgba(14,35,66,.16)"/>`;
+  if(f && !hj) s += `<path d="M92 56 Q86 22 120 22 Q154 22 148 56 L153 124 Q120 134 87 124Z" fill="${hair}"/>`;
+  // legs + shoes (kiri, lalu cermin)
+  const leg = `
+    <path d="M${L+4} 246 L${cx-2} 246 L${cx-4} 412 L${L+12} 412Z" fill="${pantsFill}"/>
+    ${jeans?`<path d="M${L+9} 262 L${L+15} 404" stroke="#6c7a99" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/><path d="M${L+6} 258 q10 16 26 8" stroke="#6c7a99" stroke-width="1.4" fill="none"/>`
+            :`<path d="M${cx-20} 264 L${cx-20} 406" stroke="#2e2e36" stroke-width="2" fill="none"/>`}
+    ${shoeSVG(d1, f, cx)}`;
+  s += `<g>${leg}</g><g transform="translate(240 0) scale(-1 1)">${leg}</g>`;
+  // lengan jas (cermin)
+  const arm = `<path d="M${L+2} 106 L${L-16} 114 L${L-20} 236 L${L-1} 238 L${L+7} 150Z" fill="${jacket}" stroke="${jEdge}" stroke-width="1.2"/><circle cx="${L-11}" cy="248" r="9" fill="${skin}"/>`;
+  s += `<g>${arm}</g><g transform="translate(240 0) scale(-1 1)">${arm}</g>`;
+  // badan dalam
+  s += `<path d="M${L+2} 104 Q120 93 ${R-2} 104 L${R-4} 254 L${L+4} 254Z" fill="${tee}" stroke="#d5dbe6" stroke-width="1"/>`;
+  if(d1){
+    s += `<path d="M107 100 Q120 116 133 100" stroke="#c6cbd6" stroke-width="2" fill="none"/>`;
+    s += `<text x="120" y="176" text-anchor="middle" font-family="Lilita One, Trebuchet MS, sans-serif" font-size="21" fill="#1f4a8c">UC</text>`;
+  }else{
+    s += `<path d="M108 99 L120 122 L132 99 L126 96 L120 106 L114 96Z" fill="#eef2f8" stroke="#c6cbd6" stroke-width="1.2"/>`;
+    for(let y=134;y<=240;y+=26) s += `<circle cx="120" cy="${y}" r="2.2" fill="#b6bfce"/>`;
+  }
+  // panel jas (cermin)
+  const panel = `<path d="M${L+2} 104 L${cx-18} 99 L${cx-22} 256 L${L+3} 256Z" fill="${jacket}" stroke="${jEdge}" stroke-width="1.2"/>
+    <path d="M${cx-18} 99 L${cx-8} 134 L${cx-22} 152Z" fill="${d1?"#2a5ca8":"#25252d"}" stroke="${jEdge}" stroke-width="1"/>`;
+  s += `<g>${panel}</g><g transform="translate(240 0) scale(-1 1)">${panel}</g>`;
+  if(d1) s += `<circle cx="${L+16}" cy="150" r="6" fill="#f0a030"/><circle cx="${L+16}" cy="150" r="3" fill="#1f4a8c"/>`;
+  // leher
+  s += `<rect x="112" y="80" width="16" height="22" rx="6" fill="${skin}"/>`;
+  if(!d1) s += `<path d="M108 99 L120 122 L132 99 L126 96 L120 106 L114 96Z" fill="#eef2f8" stroke="#c6cbd6" stroke-width="1.2"/>`;
+  if(hj){
+    s += `<path d="M89 62 Q82 18 120 18 Q158 18 151 62 Q160 102 174 138 Q120 158 66 138 Q80 102 89 62Z" fill="#0c0c10"/>`;
+    s += `<ellipse cx="120" cy="62" rx="19" ry="24" fill="${skin}"/>`;
+  }else{
+    s += `<ellipse cx="120" cy="58" rx="23" ry="27" fill="${skin}"/>`;
+    s += f ? `<path d="M96 56 Q98 26 120 26 Q142 26 144 56 Q134 40 120 40 Q106 40 96 56Z" fill="${hair}"/>`
+           : `<path d="M96 54 Q95 27 120 27 Q145 27 144 54 Q138 41 120 41 Q102 41 96 54Z" fill="${hair}"/>`;
+  }
+  const ey = hj ? 62 : 60;
+  s += `<circle cx="111" cy="${ey}" r="1.9" fill="${hair}"/><circle cx="129" cy="${ey}" r="1.9" fill="${hair}"/>`;
+  s += `<path d="M113 ${ey+10} Q120 ${ey+15} 127 ${ey+10}" stroke="#9a5b3c" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  // penanda
+  const pos = { hijab:{x:208,y:40,tx:152,ty:48}, tee:{x:30,y:150,tx:112,ty:150}, jas:{x:210,y:178,tx:R-14,ty:190},
+                pants:{x:28,y:330,tx:cx-26,ty:330}, shoe:{x:212,y:422,tx:cx+30,ty:422} };
+  marks.forEach((m,i)=>{
+    const p = pos[m]; if(!p) return;
+    s += `<line x1="${p.x}" y1="${p.y}" x2="${p.tx}" y2="${p.ty}" stroke="#e8801a" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="${p.tx}" cy="${p.ty}" r="3.5" fill="#e8801a"/>
+          <circle cx="${p.x}" cy="${p.y}" r="12" fill="#e8801a"/>
+          <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-family="Nunito Sans, Arial, sans-serif" font-weight="800" font-size="14" fill="#fff">${i+1}</text>`;
+  });
+  return s + `</svg>`;
+}
+function shoeSVG(d1, f, cx){
+  if(d1){ // sneakers
+    return `<path d="M${cx-33} 410 L${cx-4} 410 L${cx-3} 425 Q${cx-18} 429 ${cx-41} 425 Q${cx-39} 414 ${cx-33} 410Z" fill="#3c4456"/>
+      <path d="M${cx-41} 425 Q${cx-18} 431 ${cx-3} 425 L${cx-3} 432 Q${cx-20} 439 ${cx-43} 432Z" fill="#f4f4f4" stroke="#c9d0dc" stroke-width=".8"/>
+      <path d="M${cx-24} 413 l8 3 M${cx-26} 418 l8 3" stroke="#f4f4f4" stroke-width="1.6" stroke-linecap="round"/>`;
+  }
+  if(f){ // flat shoes
+    return `<path d="M${cx-31} 413 L${cx-5} 413 L${cx-4} 427 Q${cx-18} 431 ${cx-41} 427 Q${cx-39} 418 ${cx-31} 413Z" fill="#0b0b0d"/>
+      <circle cx="${cx-36}" cy="423" r="2.6" fill="#44444e"/>
+      <path d="M${cx-41} 427 Q${cx-18} 432 ${cx-4} 427" stroke="#2a2a30" stroke-width="2" fill="none"/>`;
+  }
+  // pantofel
+  return `<path d="M${cx-33} 410 L${cx-5} 410 L${cx-4} 425 Q${cx-20} 429 ${cx-48} 425 Q${cx-45} 414 ${cx-33} 410Z" fill="#0b0b0d"/>
+    <path d="M${cx-40} 418 Q${cx-30} 413 ${cx-20} 414" stroke="#ffffff" stroke-opacity=".4" stroke-width="1.6" fill="none"/>
+    <path d="M${cx-48} 425 Q${cx-20} 430 ${cx-4} 425" stroke="#3b3b44" stroke-width="2.4" fill="none"/>`;
+}
+
+/* ---------- Halaman Day ---------- */
+function dayView(dayId){
+  const D = DAYS[dayId], f = data.gender==="cewek", showH = f && data.hijab;
+  // dresscode
+  const items = [];
+  if(showH) items.push({k:"hijab", t:D.hijabText});
+  D.dress.forEach(x=>{
+    let t = x.t, sm = x.sm||"";
+    if(x.k==="shoe" && dayId==="day2") { t = f ? "Sepatu formal hitam: flat shoes" : "Sepatu formal hitam: pantofel"; sm = ""; }
+    items.push({k:x.k, t, sm});
+  });
+  const marks = items.map(i=>i.k);
+  const legend = items.map((i,n)=>`<li><span class="num">${n+1}</span><div><b>${esc(i.t)}</b>${i.sm?`<span class="s">${esc(i.sm)}</span>`:""}</div></li>`).join("");
+  const E = D.dressExtra;
+  const ex = E ? `<div class="extra"><p class="fl">Tambahan <span class="src">PPT TM</span></p>
+      <p style="margin:6px 0">${esc(E.arrive)}</p>
+      <p style="margin:8px 0 2px"><b>Saat Rally Games:</b></p><ul class="pl">${E.rally.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <ul class="pl">${E.rules.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+  const hijabNote = f && !data.hijab ? `<p class="mini">Hijab hitam hanya untuk yang berhijab. Aktifkan saklar “Berhijab” di atas bila perlu.</p>` : "";
+  const dress = `<div class="dress"><div class="avatar">${avatarSVG(data.gender, dayId, data.hijab, data.pants, marks)}</div>
+    <div><ol class="legend">${legend}</ol>${ex}${hijabNote}
+    <p class="mini">Gambar hanya ilustrasi. Warna kaos dan jas mengikuti yang asli. Dari ujung kepala sampai ujung kaki.</p></div></div>`;
+
+  // checklist
+  const ck = data.checks[dayId] || {};
+  let total=0, got=0;
+  const groups = D.groups.map(g=>{
+    const off = g.pdd && !data.pdd;
+    const counted = g.kind!=="opt" && !off;
+    const lis = g.items.map(it=>{
+      const on = !!ck[it.id];
+      if(counted){ total++; if(on) got++; }
+      return `<li class="item ${off?"off":""}"><label><input type="checkbox" data-act="check" data-day="${dayId}" data-id="${it.id}" ${on?"checked":""}>
+        <span><span class="l">${esc(it.l)}</span>${it.q?`<span class="qty">${esc(it.q)}</span>`:""}${it.n?`<span class="n">${esc(it.n)}</span>`:""}</span></label></li>`;
+    }).join("");
+    const badge = g.kind==="req" ? `<span class="badge req">WAJIB</span>` : g.kind==="opt" ? `<span class="badge opt">OPSIONAL</span>` : `<span class="badge sp">KHUSUS</span>`;
+    const sw = g.pdd ? `<label class="switch" style="margin-bottom:8px"><input type="checkbox" data-act="pdd" ${data.pdd?"checked":""}> Saya memilih divisi PDD Documentation</label>` : "";
+    return `<div class="grp ${g.kind==="opt"?"opt":""}"><h3>${esc(g.title)} ${badge}</h3>${sw}<ul class="items">${lis}</ul></div>`;
+  }).join("");
+  const pct = total ? Math.round(got/total*100) : 0;
+  const optNote = D.groups.some(g=>g.kind==="opt") ? `<p class="mini">Barang opsional tidak dihitung di progres. Bawa kalau perlu, tidak dibawa pun tidak masalah.</p>` : "";
+  const noBring = `<div class="nobring"><h3>Dilarang dibawa <span class="src">PPT TM</span></h3><ul>${NOBRING.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <p class="mini" style="margin-top:6px"><b>Barang yang ditemukan akan disita dan tidak dikembalikan.</b></p></div>`;
+  const checklist = `<div class="prog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><b>${got}/${total} wajib siap</b></div>${groups}${optNote}${noBring}
+    <div class="row-actions"><button type="button" class="btn ghost" data-act="reset-checks" data-day="${dayId}">Kosongkan ceklis ${D.label}</button></div>`;
+
+  // jam acara -15
+  const first = D.rundown[0][0];
+  const sched = `<div class="arrive">Wajib hadir 15 menit sebelum acara. Registrasi buka ${first}, jadi tiba paling lambat <b>${minus15(first)}</b>. Open gate ${D.gate} <span class="src">PPT TM</span></div>
+    <ul class="sched">${D.rundown.map(r=>`<li><span class="tm">${minus15(r[0])}</span><span class="ac">${esc(r[3])}<span class="og">Jadwal asli mulai ${r[0]}</span></span></li>`).join("")}</ul>`;
+
+  // rundown
+  const opening = D.opening ? `<h3 style="font-size:16px;font-family:var(--font-body);font-weight:800;margin:14px 0 4px">Susunan Opening <span class="src">PPT TM</span></h3><ol class="pl">${D.opening.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>` : "";
+  const linkRow = D.links ? `<p class="fl">Pintasan ${D.label}</p><div class="linkrow" style="margin-bottom:14px">${D.links.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>` : "";
+  const rd = `<div class="tbl-wrap"><table class="rd"><thead><tr><th>Waktu</th><th>Durasi</th><th>Kegiatan</th></tr></thead><tbody>
+    ${D.rundown.map(r=>`<tr><td class="w">${r[0]} – ${r[1]}</td><td class="d">${r[2]}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>
+    ${D.rdNote?`<p class="mini">${esc(D.rdNote)}</p>`:""}${opening}`;
+
+  const ids = ["dress","tools","jam","rd"].map(x=>dayId+"-"+x);
+  const head = `<div class="page-title"><div><h2>${D.label}${D.sub?` (${D.sub})`:""}</h2><p><b>${D.sub}, ${D.date}</b>. ${dayId==="day1"?"Persiapan dari ujung kepala sampai kaki, barang bawaan, dan jadwal.":"Dresscode formal, barang bawaan, dan jadwal."}</p></div>
+    <div class="row-actions" style="margin:0"><button type="button" class="btn ghost" data-act="acc-all" data-v="open" data-ids="${ids.join(",")}">Buka semua</button>
+    <button type="button" class="btn ghost" data-act="acc-all" data-v="close" data-ids="${ids.join(",")}">Tutup semua</button></div></div>
+    <div class="ctrl"><div class="seg" role="group" aria-label="Pilih gender">${segBtns("gender", data.gender, [["cowok","Cowok"],["cewek","Cewek"]])}</div>
+      ${f?`<label class="switch"><input type="checkbox" data-act="hijab" ${data.hijab?"checked":""}> Berhijab</label>`:""}</div>`;
+
+  return head + linkRow
+    + acc(dayId+"-dress", "Dresscode", f?"Cewek":"Cowok", dress)
+    + acc(dayId+"-tools", "Barang yang dibawa", `${got}/${total}`, checklist)
+    + acc(dayId+"-jam", "Jam acara (datang 15 menit lebih awal)", "−15 menit", sched)
+    + acc(dayId+"-rd", "Rundown detail", "Tabel", rd);
+}
+
+/* ---------- Ringkasan ---------- */
+function homeView(){
+  const upcoming = TASKS.filter(t=>!data.done[t.id] && t.due && new Date(t.due).getTime()>Date.now()).sort(dueSort).slice(0,3);
+  const nx = upcoming.length ? upcoming.map(t=>{ const c=countdown(t);
+      return `<a class="nx" href="#tugas" data-act="tab" data-v="tugas"><span>${esc(t.title)}<br><small style="font-weight:600;color:var(--muted)">${esc(fmtDue(t))}</small></span><span class="chip ${c.cls}">${c.txt}</span></a>`; }).join("")
+    : `<div class="empty">Tidak ada tugas yang menunggu. Mantap.</div>`;
+
+  const hello = `<div class="hello"><h2>Halo, ${esc(session.display)}</h2><p>Ringkasan semua instruksi Leadership 101 2026: “Raising The Torch of Competence”. Tema tahun ini: setiap pemimpin punya ciri khas masing-masing dalam memimpin.</p><p style="margin-top:10px"><b>Day-1:</b> Sabtu, 5 Desember 2026 &nbsp;·&nbsp; <b>Day-2:</b> Minggu, 6 Desember 2026</p></div>`;
+  const about = `<p>Program pelatihan dari Student Council Universitas Ciputra Surabaya, bagian dari LKMM-TD (Latihan Kepemimpinan dan Manajemen Mahasiswa Tingkat Dasar). Nilai utama kampus: Integritas, Profesionalisme, Entrepreneurship (IPE).</p>
+    <p class="mini">Tujuan khusus:</p><ol class="pl"><li>Meningkatkan kemampuan dan motivasi berorganisasi.</li><li>Mengembangkan berpikir kritis: strategi, visi jangka panjang, pengambilan keputusan.</li><li>Meningkatkan kapasitas berinovasi dan manajemen waktu.</li><li>Mengembangkan kepemimpinan yang sejalan dengan potensi diri.</li></ol>`;
+  const dc = `<div class="two"><div class="mini-card"><h4>Day-1 · Sabtu, 5 Des</h4><ul><li>Kaos UC</li><li>Jas almamater UC</li><li>Celana kain hitam</li><li>Hijab hitam (bagi yang berhijab)</li><li>Sepatu sneakers (siap kotor)</li></ul></div>
+    <div class="mini-card"><h4>Day-2 · Minggu, 6 Des</h4><ul><li>Kemeja putih</li><li>Jas hitam</li><li>Celana formal kain hitam</li><li>Hijab hitam (bagi yang berhijab)</li><li>Pantofel (pria) / flat shoes (wanita)</li></ul></div></div>
+    <p class="mini">Saat Rally Games (PPT TM): kaos UC atau kaos berwarna GELAP, celana jeans/training/jogger GELAP siap kotor. Pakaian tidak boleh tembus pandang.</p>
+    <p class="mini">Lihat ilustrasi lengkap di tab Day-1 dan Day-2. Wajib hadir 15 menit sebelum acara.</p>`;
+  const nt = `<ul class="pl"><li>Ukuran 8 x 10,5 cm, kertas Art Paper 210 gsm, cover plastik, tali merah.</li><li>Atas: NAMA LENGKAP (contoh: MAVERICK SEBASTIAN).</li><li>Bawah: NOMOR KELOMPOK - NAMA KELOMPOK (contoh: 01 - RUBY).</li><li>Tulis dengan SPIDOL HITAM dan HURUF KAPITAL.</li></ul>
+    <div class="linkrow"><a href="${LINKS.nametag}" target="_blank" rel="noopener">Template name tag</a><a href="${LINKS.peraturan}" target="_blank" rel="noopener">Dokumen peraturan leaders</a></div>`;
+  const pres = `<ul class="pl"><li>Presentasi tiap kelompok 10 menit, lalu tanya jawab 7 menit.</li><li>Urutan presentasi diundi langsung oleh panitia pada hari-H.</li><li>DILARANG membawa dan memakai HP saat presentasi, termasuk saat kelompok lain presentasi. HP hanya untuk mengisi Google Form penilaian di akhir sesi.</li><li>Dilarang membawa notes dan dilarang membaca PPT. Pahami isinya.</li><li>Setiap peserta WAJIB menanggapi presentasi kelompok lain lewat Google Form.</li><li>PPT telat: nilai dikurangi dan presentasi lisan tanpa PPT. Salah bentuk file atau format: nilai dikurangi.</li></ul>
+    <p class="mini">Etika: berpakaian rapi sesuai dresscode, percaya diri dan antusias, bahasa sopan dan formal, sesuai durasi, setiap anggota menguasai materi dan berkontribusi (saat presentasi maupun menjawab juri).</p>`;
+  const ai = `<div class="aibox" style="margin:0"><b>Pengumuman panitia soal AI</b><p>Kamu boleh memakai AI saat mengerjakan penugasan, <b>maksimal 30%</b>. Panitia memeriksa dengan <b>AI checker Turnitin</b>.</p></div>
+    <p class="mini">Sumber: pesan panitia, tidak tertulis di guidebook PDF. Tanya chatbot untuk tips pemakaian yang aman.</p>`;
+  const tags = `<p class="mini">Tag Instagram yang dipakai di banyak tugas:</p><pre class="copy">${esc(COPY.tagIG)}</pre>
+    <div class="row-actions"><button type="button" class="btn small" data-act="copy" data-k="tagIG">Salin tag Instagram</button><button type="button" class="btn ghost" data-act="copy" data-k="tagTT">Salin tag TikTok</button></div>`;
+
+  const tiles = `<div class="tiles">
+    <button type="button" data-act="tab" data-v="day1"><b>Day-1</b><small>Sabtu, 5 Des</small></button>
+    <button type="button" data-act="tab" data-v="day2"><b>Day-2</b><small>Minggu, 6 Des</small></button>
+    <button type="button" data-act="tab" data-v="tugas"><b>Penugasan</b><small>Deadline dan filter</small></button>
+    <button type="button" data-act="tab" data-v="link"><b>Link</b><small>Template dan nama file</small></button></div>`;
+  const nb = `<ul class="pl">${NOBRING.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="mini"><b>Barang yang ditemukan akan disita dan tidak dikembalikan.</b> Berlaku untuk Day-1 dan Day-2.</p>`;
+  return hello + tiles
+    + acc("h-nobring","Dilarang dibawa","PPT TM",nb)
+    + acc("h-next","Deadline terdekat","Penugasan",`<div class="next">${nx}</div>`)
+    + acc("h-ai","Aturan pemakaian AI","Maks 30%",ai)
+    + acc("h-dress","Dresscode ringkas","Day-1 & Day-2",dc)
+    + acc("h-nt","Name tag","8 x 10,5 cm",nt)
+    + acc("h-pres","Aturan dan etika presentasi study case","Day-2",pres)
+    + acc("h-tag","Hashtag dan tag wajib","Salin",tags,false)
+    + acc("h-about","Apa sih Leadership 101 itu?","",about,false);
+}
+
+/* ---------- Penugasan ---------- */
+function ruleHTML(s){
+  if(s.startsWith("TM: ")) return `<li><span class="src">PPT TM</span> ${esc(s.slice(4))}</li>`;
+  if(s.startsWith("Catatan: ")) return `<li><b>Catatan:</b> ${esc(s.slice(9))}</li>`;
+  return `<li>${esc(s)}</li>`;
+}
+function taskCard(t){
+  const c = countdown(t), done = !!data.done[t.id], open = !!ui.open["t-"+t.id];
+  const dots = `<span class="dots" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=t.ease?"on":""}"></i>`).join("")}</span>`;
+  const label = t.ease<=2 ? "Mudah" : t.ease===3 ? "Sedang" : "Berat";
+  const ainote = AI_NOTE[t.ai] ? `<div class="aibox" style="margin:10px 0 0"><b>AI</b><p>${esc(AI_NOTE[t.ai])}</p></div>` : "";
+  const more = open ? `<div class="more">
+      <h4>Langkah pengerjaan</h4><ol>${t.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+      <h4>Ketentuan</h4><ul>${t.rules.map(ruleHTML).join("")}</ul>
+      ${(t.links.length||t.copy.length)?`<div class="linkrow">${t.links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join("")}${t.copy.map(x=>`<button type="button" data-act="copy" data-k="${x.k}">${esc(x.l)}</button>`).join("")}</div>`:""}
+      ${t.copy.filter(x=>ui.open["copy-"+x.k]).map(x=>`<pre class="copy">${esc(COPY[x.k])}</pre>`).join("")}
+      ${ainote}
+      <div class="row-actions"><button type="button" class="btn small" data-act="ask" data-q="Cara mengerjakan ${esc(t.title)}">Tanya chatbot soal tugas ini</button></div>
+    </div>` : "";
+  return `<article class="card ${t.type==="kelompok"?"k":""} ${done?"done":""}">
+    <div class="hd"><h3>${esc(t.title)}</h3><span class="chip day">${esc(t.day)}</span></div>
+    <div class="dl"><span class="when">${esc(fmtDue(t))}</span><span class="chip ${c.cls}">${c.txt}</span>
+      <span class="chip ${t.type==="kelompok"?"kel":"ind"}">${t.type==="kelompok"?"Kelompok":"Individu"}</span></div>
+    <div class="out"><span class="ic">${esc(t.out)}</span><p><b>${esc(t.outLabel)}.</b> ${esc(t.summary)}</p></div>
+    <div class="diff">Tingkat kesulitan ${dots} ${label}</div>
+    ${more}
+    <div class="acts"><button type="button" class="btn ghost" data-act="task-more" data-id="${t.id}" aria-expanded="${open}">${open?"Tutup detail":"Detail lengkap"}</button>
+      <label class="switch"><input type="checkbox" data-act="task-done" data-id="${t.id}" ${done?"checked":""}> Sudah selesai</label></div>
+  </article>`;
+}
+function tasksView(){
+  let list = TASKS.slice();
+  if(data.ftype!=="semua") list = list.filter(t=>t.type===data.ftype);
+  if(data.hideDone) list = list.filter(t=>!data.done[t.id]);
+  if(data.sort==="deadline") list.sort(dueSort);
+  else list.sort((a,b)=> a.ease-b.ease || dueSort(a,b));
+  const ind = TASKS.filter(t=>t.type==="individu").length, kel = TASKS.length-ind, dn = TASKS.filter(t=>data.done[t.id]).length;
+  return `<div class="page-title"><div><h2>Penugasan</h2><p>Semua tugas Leadership 101, lengkap dengan deadline dan ketentuannya. Waktu dalam WIB.</p></div></div>
+    <div class="aibox"><b>Boleh pakai AI, maksimal 30%.</b><p>Panitia memeriksa hasil kerja dengan AI checker Turnitin.</p></div>
+    <div class="stats"><span class="stat"><b>${TASKS.length}</b>tugas</span><span class="stat"><b>${ind}</b>individu</span><span class="stat"><b>${kel}</b>kelompok</span><span class="stat"><b>${dn}</b>selesai</span></div>
+    <div class="filters">
+      <div><p class="fl">Urutkan</p><div class="seg wrap" role="group" aria-label="Urutkan tugas">${segBtns("sort", data.sort, [["deadline","Deadline terdekat"],["mudah","Paling mudah"]])}</div></div>
+      <div><p class="fl">Jenis tugas</p><div class="seg wrap" role="group" aria-label="Filter jenis tugas">${segBtns("ftype", data.ftype, [["semua","Semua"],["individu","Individu"],["kelompok","Kelompok"]])}</div></div>
+      <label class="switch" style="justify-self:start"><input type="checkbox" data-act="hide-done" ${data.hideDone?"checked":""}> Sembunyikan yang sudah selesai</label>
+    </div>
+    ${list.length ? `<div class="tgrid">${list.map(taskCard).join("")}</div>` : `<div class="empty">Tidak ada tugas yang cocok dengan filter ini.</div>`}
+    <p class="mini">Tingkat kesulitan adalah perkiraan kami berdasarkan beban kerja, bukan penilaian panitia. Tugas yang mengandung catatan tidak jelas di guidebook diberi keterangan di dalam detailnya.</p>`;
+}
+
+/* ---------- Link & generator ---------- */
+function genItems(){
+  const p = data.prof, ph=(v,l)=>v.trim()||`[${l}]`;
+  const NAMA=ph(p.nama,"Nama Lengkap"), NO=ph(p.nomor,"Nomor Kelompok"), K=ph(p.kelompok,"Nama Kelompok"), SC=ph(p.studycase,"Nama Study Case");
+  let cap = COPY.caption;
+  if(p.nama.trim()) cap = cap.replace("(nama lengkap)", p.nama.trim());
+  if(p.kelompok.trim() && p.nomor.trim()) cap = cap.replace("(nama kelompok - nomor kelompok)", `${p.kelompok.trim()} - ${p.nomor.trim()}`);
+  return [
+    ["Name tag, baris atas", NAMA.toUpperCase()],
+    ["Name tag, baris bawah", `${NO} - ${K.toUpperCase()}`],
+    ["File CV ATS (.pdf)", `${K}_${NAMA}_CV ATS`],
+    ["File rangkuman evaluasi (.pdf)", `${NO}_${K}_${NAMA}`],
+    ["File poster Stress Management (.pdf)", `${NO}_${K}_${NAMA}_Poster`],
+    ["File proposal study case (.pdf)", `LD101_BATCH1_PROPOSAL_${SC}_${NO}_${K}`],
+    ["File PPT study case (.pdf)", `LD101_BATCH1_PPT_${SC}_${NO}_${K}`],
+    ["Caption Twibbon", cap]
+  ];
+}
+function genHTML(){
+  return genItems().map(([l,v])=>`<div class="gen-row"><div class="gv"><p class="fl">${esc(l)}</p><pre class="copy">${esc(v)}</pre></div><button type="button" class="btn small" data-act="copy-dyn" data-t="${esc(v)}">Salin</button></div>`).join("");
+}
+async function copyDyn(t){
+  if(await writeClip(t)) toast("Tersalin"); else toast("Browser menolak menyalin. Tekan lama teksnya lalu salin.");
+}
+function linksView(){
+  const cardL = ([t,d,u])=>`<div class="lk"><div><b>${esc(t)}</b><span>${esc(d)}</span></div><div class="lk-a"><a href="${u}" target="_blank" rel="noopener">Buka</a><button type="button" data-act="copy-dyn" data-t="${esc(u)}">Salin link</button></div></div>`;
+  const docs = [
+    ["Dokumen peraturan leaders","Peraturan Leaders Leadership 101 2026",LINKS.peraturan],
+    ["Template name tag","Folder template name tag",LINKS.nametag],
+    ["Template proposal study case","Template Proposal StudyCase LD101 2026-2027",LINKS.tplProposal],
+    ["Folder logo Mayasi","Logo Mayasi, Universitas Ciputra, Student Council, Student Representative Board, Mentoring Department",LINKS.mayasiLogo]
+  ];
+  const tools = [
+    ["Twibbon (Canva)","Tugas Twibbon Instagram",LINKS.twibbon],
+    ["Filter IG Day-1","Refleksi Rally Games",LINKS.filterD1],
+    ["Filter IG Day-2","Refleksi Keseluruhan Day-2",LINKS.filterD2],
+    ["Google Form penilaian kelompok lain","Individu, BATCH 1 (Day-2)",LINKS.formNilai]
+  ];
+  const ig = IG.map(([h,n])=>`<a class="igl" href="https://www.instagram.com/${h}/" target="_blank" rel="noopener"><b>@${esc(h)}</b><span>${esc(n)}</span></a>`).join("");
+  const gen = `<p class="mini" style="margin-top:0">Isi sekali, hasilnya langsung siap salin. Data hanya disimpan di akunmu di perangkat ini.</p>
+    <div class="gen-in">
+      <div class="field"><label for="gNama">Nama lengkap</label><input id="gNama" data-gen="nama" type="text" value="${esc(data.prof.nama)}" placeholder="Maverick Sebastian" autocomplete="off"></div>
+      <div class="field"><label for="gNo">Nomor kelompok</label><input id="gNo" data-gen="nomor" type="text" value="${esc(data.prof.nomor)}" placeholder="01" autocomplete="off"></div>
+      <div class="field"><label for="gK">Nama kelompok</label><input id="gK" data-gen="kelompok" type="text" value="${esc(data.prof.kelompok)}" placeholder="Ruby" autocomplete="off"></div>
+      <div class="field"><label for="gSC">Nama study case</label><input id="gSC" data-gen="studycase" type="text" value="${esc(data.prof.studycase)}" placeholder="isi saat study case dibagikan" autocomplete="off"></div>
+    </div>
+    <div id="genOut">${genHTML()}</div>
+    <p class="mini">Nama file mengikuti format guidebook. Contoh CV ATS di guidebook: Kelompok 1_Budi Santoso_CV ATS. Salah format file atau nama bisa mengurangi nilai.</p>`;
+  return `<div class="page-title"><div><h2>Link</h2><p>Semua tautan dari guidebook, akun resmi, dan penyalin nama file.</p></div></div>
+    ${acc("l-docs","Dokumen dan template","4 link",`<div class="lks">${docs.map(cardL).join("")}</div>`)}
+    ${acc("l-tools","Twibbon, filter IG, dan formulir","4 link",`<div class="lks">${tools.map(cardL).join("")}</div>`)}
+    ${acc("l-ig","Akun Instagram resmi untuk di-tag","6 akun",`<div class="igs">${ig}</div><div class="row-actions" style="margin-top:12px"><button type="button" class="btn small" data-act="copy" data-k="tagIG">Salin tag Instagram</button><button type="button" class="btn ghost" data-act="copy" data-k="tagTT">Salin tag TikTok</button><button type="button" class="btn ghost" data-act="copy" data-k="tagMayasi">Salin tag Mayasi</button></div><p class="mini">Ganti “(ig mentor masing-masing)” dengan akun mentormu.</p>`)}
+    ${acc("l-gen","Penyalin nama file dan name tag","Otomatis",gen)}`;
+}
+
+/* =========================================================
+   CHATBOT
+   ========================================================= */
+const taskById = Object.fromEntries(TASKS.map(t=>[t.id,t]));
+const norm = s => s.toLowerCase().replace(/[^a-z0-9% ]+/g," ").replace(/\s+/g," ").trim();
+
+function taskAnswer(id){
+  const t = taskById[id], c = countdown(t);
+  const L = [];
+  L.push(`**${t.title}** (${t.type==="kelompok"?"kelompok":"individu"})`);
+  L.push(`Deadline: ${fmtDue(t)}${t.due?` (${c.txt.toLowerCase()})`:""}`);
+  L.push(`Yang diminta: ${t.summary}`);
+  L.push("Langkah pengerjaan:");
+  t.steps.forEach((s,i)=>L.push(`${i+1}. ${s}`));
+  L.push("Yang wajib dicek:");
+  t.rules.slice(0,4).forEach(r=>L.push(`- ${r.startsWith("TM: ")?"(PPT TM) "+r.slice(4):r.replace(/^Catatan: /,"Catatan: ")}`));
+  if(AI_NOTE[t.ai]) L.push(`**AI:** ${AI_NOTE[t.ai]}`);
+  L.push("Detail lengkap ada di tab Penugasan.");
+  return L;
+}
+const AI_ANSWER = [
+  "**Aturan AI dari panitia**",
+  "- AI boleh dipakai saat mengerjakan penugasan, dengan batas maksimal 30%.",
+  "- Panitia memeriksa dengan AI checker Turnitin.",
+  "Cara pakai yang aman:",
+  "1. Pakai AI untuk mencari ide, menyusun kerangka, dan mengecek tata bahasa.",
+  "2. Tulis isi akhir dengan kata-katamu sendiri. Jangan tempel hasil AI mentah-mentah.",
+  "3. Untuk refleksi dan perkenalan diri, ceritakan pengalaman nyatamu, karena AI tidak mengalaminya.",
+  "4. Simpan draft dan riwayat revisimu sebagai bukti prosesmu.",
+  "Konsekuensi bila melewati batas tidak tertulis di guidebook. Tanyakan ke panitia untuk kepastiannya."
+];
+function dueList(){
+  const L = ["**Deadline semua tugas (urut terdekat)**"];
+  TASKS.slice().sort(dueSort).forEach(t=>L.push(`- ${t.title}: ${fmtDue(t)} (${t.type==="kelompok"?"kelompok":"individu"})`));
+  return L;
+}
+function fileNames(){
+  return ["**Format nama file**",
+   "- CV ATS: Nama Kelompok_Nama Peserta_CV ATS (contoh: Kelompok 1_Budi Santoso_CV ATS)",
+   "- Rangkuman evaluasi: Nomor Kelompok_Nama Kelompok_Nama Lengkap",
+   "- Poster Stress Management: Nomor Kelompok_Nama Kelompok_Nama Lengkap_Poster",
+   "- Proposal: LD101_BATCH1_PROPOSAL_Nama Study Case_Nomor Kelompok_Nama Kelompok",
+   "- PPT: LD101_BATCH1_PPT_Nama Study Case_Nomor Kelompok_Nama Kelompok",
+   "Salah format file atau nama bisa mengurangi nilai.","Isi namamu sekali di tab Link, nama file langsung jadi dan bisa disalin."];
+}
+const INTENTS = [
+  {id:"ai", keys:["ai","chatgpt","gemini","turnitin","plagiat","plagiarisme","30%","copilot","claude"], ans:()=>AI_ANSWER},
+  {id:"twibbon", keys:["twibbon","twibon","twiboon"], ans:()=>taskAnswer("twibbon")},
+  {id:"mayasi", keys:["mayasi","campaign","kampanye","ceomayasi"], ans:()=>taskAnswer("mayasi")},
+  {id:"proposal", keys:["proposal"], ans:()=>taskAnswer("proposal")},
+  {id:"ppt", keys:["ppt","powerpoint","slide","pptx"], ans:()=>taskAnswer("ppt")},
+  {id:"studycase", keys:["study case","studi kasus","studycase"], ans:()=>[
+    "**Study Case**",
+    "Analisis masalah kepanitiaan di Universitas Ciputra (inovasi, job description, problem solving, komunikasi antar-divisi), lalu rancang solusi berupa acara, kegiatan, program, atau proyek.",
+    "Yang dikumpulkan: 1 proposal + 1 PPT, 1x lewat E-Learn tanpa revisi, oleh 1 perwakilan kelompok. Deadline proposal: Senin, 7 Desember 2026 pukul 12.00 WIB. Deadline PPT: Sabtu, 5 Desember 2026 pukul 20.00 WIB.",
+    "Solusi harus inovatif dan interaktif. Dilarang mengulang kegiatan umum seperti webinar atau seminar.",
+    "Tanyakan \"proposal\" atau \"ppt\" untuk langkah rincinya, atau \"presentasi\" untuk aturan hari-H.",
+    "**AI:** boleh maksimal 30%, dicek Turnitin."]},
+  {id:"presentasi", keys:["presentasi","tanya jawab","juri","etika"], ans:()=>[
+    "**Aturan presentasi study case**",
+    "- 10 menit presentasi + 7 menit tanya jawab per kelompok. Urutan diundi hari-H.",
+    "- Dilarang membawa dan memakai HP saat presentasi (HP hanya untuk Google Form penilaian di akhir sesi).",
+    "- Dilarang membawa notes dan membaca PPT. Semua anggota harus menguasai materi dan ikut berkontribusi.",
+    "- Berpakaian rapi sesuai dresscode, bahasa sopan dan formal, percaya diri dan antusias.",
+    "- Setiap peserta wajib menanggapi kelompok lain lewat Google Form."]},
+  {id:"nilai", keys:["penilaian","google form","form kelompok","gform"], ans:()=>taskAnswer("nilai")},
+  {id:"evaluasi", keys:["evaluasi","rangkuman evaluasi"], ans:()=>taskAnswer("evaluasi")},
+  {id:"poster", keys:["poster","stress","stres"], ans:()=>taskAnswer("poster")},
+  {id:"cv", keys:["cv","ats","insight"], ans:()=>taskAnswer("cv")},
+  {id:"rally", keys:["rally"], ans:()=>taskAnswer("rally")},
+  {id:"workshop", keys:["workshop","tiktok"], ans:()=>taskAnswer("workshop")},
+  {id:"refleksi2", keys:["refleksi day 2","refleksi keseluruhan","refleksi hari kedua"], ans:()=>taskAnswer("refleksi2")},
+  {id:"refleksi", w:.5, keys:["refleksi"], ans:()=>["Ada 3 tugas refleksi. Mau yang mana?","- Refleksi Rally Games (Instagram Story, min. 30 detik)","- Refleksi Workshop Divisi (TikTok, min. 1 menit)","- Refleksi Keseluruhan Day-2 (Instagram Story, min. 30 detik)","Ketik nama tugasnya, misalnya \"refleksi rally\"."]},
+  {id:"nametag", keys:["name tag","nametag","tanda pengenal"], ans:()=>[
+    "**Name tag**",
+    "- Ukuran 8 x 10,5 cm, Art Paper 210 gsm, cover plastik, tali merah.",
+    "- Atas: NAMA LENGKAP. Bawah: NOMOR KELOMPOK - NAMA KELOMPOK (contoh 01 - RUBY).",
+    "- Tulis pakai SPIDOL HITAM dan HURUF KAPITAL.",
+    "Nametag wajib dibawa Day-1 dan Day-2."]},
+  {id:"dresscode", keys:["dresscode","dress code","baju","pakaian","seragam","sepatu","celana","jas","hijab"], ans:()=>[
+    "**Dresscode**",
+    "Day-1: kaos UC, jas almamater UC, celana kain hitam, hijab hitam (bagi yang berhijab), sepatu sneakers (siap kotor).",
+    "Saat Rally Games (PPT TM): kaos UC atau kaos berwarna GELAP, celana jeans/training/jogger berwarna GELAP siap kotor. Pakaian tidak boleh tembus pandang, pakai kaos kaki, bawa pakaian ganti yang bersih.",
+    "Day-2: kemeja putih, jas hitam, celana formal kain hitam, hijab hitam (bagi yang berhijab), sepatu formal hitam (pria pantofel, wanita flat shoes).",
+    "Ilustrasi lengkap ada di tab Day-1 dan Day-2."]},
+  {id:"dilarang", keys:["dilarang","rokok","vape","gunting","cutter","pisau","mainan","alkohol","disita","sita","korek","rubik","terlarang"], ans:()=>["**Barang yang dilarang dibawa (PPT TM)**",...NOBRING.map(x=>"- "+x),"Barang yang ditemukan akan disita dan tidak dikembalikan."]},
+  {id:"barang", keys:["bawa","barang","tools","checklist","ceklis","perlengkapan"], ans:()=>[
+    "**Barang bawaan**",
+    "Day-1 wajib: nametag, tumbler, buku notes, pulpen, totebag, obat pribadi dan kartu kesehatan, alat makan pribadi (bukan sekali pakai), plus barang Rally Games (sendok plastik 1/orang, sedotan plastik 2/orang, penutup mata min. 3/kelompok, jas hujan 1/orang).",
+    "Khusus divisi PDD Documentation: laptop dengan DaVinci Resolve.",
+    "Opsional: pakaian ganti, handuk, sandal jepit, flashdisk.",
+    "Day-2 wajib: nametag, tumbler, buku notes, pulpen, totebag, obat pribadi dan kartu kesehatan, alat makan pribadi.",
+    "Jangan lupa daftar barang yang dilarang. Tanyakan \"barang yang dilarang\".",
+    "Ceklis interaktif ada di tab Day-1 dan Day-2."]},
+  {id:"jadwal", keys:["jadwal","rundown","jam","datang","registrasi","acara"], ans:()=>{
+    const e=d=>d.rundown[d.rundown.length-1][1];
+    return ["**Jadwal singkat**","Wajib hadir 15 menit sebelum acara.",
+    `- Day-1 (Sabtu, 5 Desember 2026): registrasi mulai 07:00 (open gate ${DAYS.day1.gate}), jadi tiba paling lambat ${minus15("07:00")}. Acara selesai ${e(DAYS.day1)} (Clearing Area).`,
+    `- Day-2 (Minggu, 6 Desember 2026): registrasi mulai 13:00 (open gate ${DAYS.day2.gate}), jadi tiba paling lambat ${minus15("13:00")}. Acara selesai ${e(DAYS.day2)} (Clearing Area).`,
+    "Tabel lengkap ada di tab Day-1 dan Day-2."]}},
+  {id:"opening", keys:["opening","open gate","gate","doa","hymne","sambutan","indonesia raya","briefing"], ans:()=>["**Opening dan open gate (PPT TM)**",`- Open gate Day-1: ${DAYS.day1.gate}. Day-2: ${DAYS.day2.gate}.`,"Susunan opening:",...DAYS.day1.opening.map((x,i)=>`${i+1}. ${x}`)]},
+  {id:"deadline", keys:["deadline","tenggat","kapan","terdekat","batas waktu"], ans:dueList},
+  {id:"tugas", keys:["tugas","penugasan","apa saja","semua tugas"], w:.6, ans:()=>["**Daftar tugas**",...TASKS.slice().sort(dueSort).map(t=>`- ${t.title} (${t.type==="kelompok"?"kelompok":"individu"}, ${t.outLabel.toLowerCase()})`),"Ketik nama tugasnya untuk langkah rincinya."]},
+  {id:"nama", keys:["nama file","penamaan","format nama","format file"], ans:fileNames},
+  {id:"hashtag", keys:["hashtag","tag","mention","caption","tagar"], ans:()=>[
+    "**Hashtag dan tag Instagram**",
+    COPY.tagIG,
+    "TikTok (workshop divisi): "+COPY.tagTT,
+    "Campaign Mayasi: "+COPY.tagMayasi,
+    "Tombol salin ada di tab Ringkasan dan di detail tiap tugas."]},
+  {id:"elearn", keys:["elearn","e-learn","e learn","upload","unggah","kumpul","submit"], ans:()=>[
+    "**Pengumpulan di E-Learn**",
+    "- Tugas video/story: kumpulkan screenshot bukti unggahan.",
+    "- CV ATS, rangkuman evaluasi, poster: file PDF dengan nama sesuai format.",
+    "- Proposal dan PPT: 1x tanpa revisi, oleh 1 perwakilan kelompok.",
+    "Tanyakan \"format nama file\" untuk contoh penamaan."]},
+  {id:"link", keys:["link","tautan","pintasan","shortcut","template","drive","filter","instagram","akun"], w:.9, ans:()=>["**Link penting**","- Dokumen peraturan leaders, template name tag, template proposal, folder logo Mayasi, twibbon Canva, filter IG Day-1 dan Day-2, Google Form penilaian kelompok lain.","- Akun untuk di-tag: @universitasciputra, @studentcounciluc, @srbuc, @uc_studentmentor, @leadership101.uc, @mayasi.id.","Semua ada di tab Link, lengkap dengan tombol buka dan salin."]},
+  {id:"hai", keys:["halo","hai","hi","hello","pagi","siang","sore","malam","terima kasih","makasih","thanks"], w:.4, ans:()=>["Halo! Aku bisa bantu soal cara mengerjakan penugasan, aturan pakai AI, dresscode, barang bawaan, dan jadwal. Tinggal ketik pertanyaanmu atau pilih tombol di bawah."]}
+];
+function answerFor(q){
+  const n = norm(q), toks = new Set(n.split(" "));
+  let best=null, bs=0;
+  for(const it of INTENTS){
+    let sc=0;
+    for(const k of it.keys){
+      if(k.includes(" ")){ if(n.includes(k)) sc+=2; }
+      else if(toks.has(k)) sc+=1;
+      else if(k.length>=5 && Array.from(toks).some(t=>t.length>=4 && (t.startsWith(k) || k.startsWith(t)))) sc+=.6;
+    }
+    sc *= (it.w||1);
+    if(sc>bs){bs=sc;best=it;}
+  }
+  if(best && bs>0) return best.ans();
+  return ["Aku belum menemukan jawaban untuk itu di guidebook. Coba tanyakan dengan kata kunci seperti nama tugas (mis. \"twibbon\", \"proposal\", \"poster\"), \"deadline\", \"dresscode\", \"barang\", atau \"aturan AI\".","Kalau soal teknis di luar guidebook, tanyakan langsung ke panitia atau mentor."];
+}
+function linesToHTML(lines){
+  let h="", list=null;
+  const close=()=>{ if(list){ h+=`</${list}>`; list=null; } };
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  lines.forEach(l=>{
+    let m;
+    if((m=l.match(/^(\d+)\.\s+(.*)$/))){ if(list!=="ol"){close(); h+="<ol>"; list="ol";} h+=`<li>${inline(m[2])}</li>`; }
+    else if((m=l.match(/^-\s+(.*)$/))){ if(list!=="ul"){close(); h+="<ul>"; list="ul";} h+=`<li>${inline(m[1])}</li>`; }
+    else { close(); h+=`<p>${inline(l)}</p>`; }
+  });
+  close(); return h;
+}
+const CHIPS = ["Aturan pakai AI","Deadline terdekat","Cara mengerjakan Campaign Mayasi","Cara mengerjakan Twibbon","Format nama file","Barang Day-1","Barang yang dilarang","Aturan presentasi"];
+const GREET = "Halo! Aku chatbot pendamping Leadership 101. Tanyakan cara mengerjakan penugasan di guidebook, aturan pakai AI, deadline, dresscode, atau barang bawaan.";
+
+function chatView(){
+  if(!data.chat.length) data.chat = [{r:"bot", t:null, g:true}];
+  const log = data.chat.map(m=>msgHTML(m)).join("");
+  return `<div class="page-title"><div><h2>Chatbot</h2><p>Bantuan pengerjaan penugasan berdasarkan guidebook.</p></div>
+    <button type="button" class="btn ghost" data-act="chat-clear">Hapus percakapan</button></div>
+    <div class="aibox"><b>Soal AI:</b><p>Panitia membolehkan AI maksimal 30% dan memeriksa dengan Turnitin AI checker. Tanya “aturan pakai AI” untuk panduannya.</p></div>
+    <div class="chat"><div class="chat-log" id="chatLog" aria-live="polite">${log}</div>
+      <div class="chips" id="chips">${CHIPS.map(c=>`<button type="button" data-act="ask" data-q="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+      <form class="composer" id="chatForm" autocomplete="off"><label class="sr" for="chatIn">Pertanyaan</label>
+        <input id="chatIn" type="text" placeholder="Ketik pertanyaanmu…" maxlength="200"><button type="submit">Kirim</button></form></div>
+    <p class="mini">Chatbot menjawab dari isi guidebook dan tidak menulis tugasmu. Kalau ada yang tidak jelas, tanyakan ke panitia atau mentor.</p>`;
+}
+function msgHTML(m){
+  if(m.r==="me") return `<div class="msg me">${esc(m.t)}</div>`;
+  if(m.g) return `<div class="msg bot"><p>${esc(GREET)}</p></div>`;
+  return `<div class="msg bot">${linesToHTML(m.t)}</div>`;
+}
+function scrollLog(){ const el=document.getElementById("chatLog"); if(el) el.scrollTop = el.scrollHeight; }
+function sendChat(q){
+  q = (q||"").trim(); if(!q) return;
+  const log = document.getElementById("chatLog");
+  data.chat.push({r:"me", t:q});
+  log.insertAdjacentHTML("beforeend", msgHTML({r:"me", t:q}));
+  const typing = document.createElement("div"); typing.className="msg bot"; typing.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  log.appendChild(typing); scrollLog();
+  const ans = answerFor(q);
+  setTimeout(()=>{
+    typing.remove();
+    data.chat.push({r:"bot", t:ans});
+    if(data.chat.length>60) data.chat = data.chat.slice(-60);
+    log.insertAdjacentHTML("beforeend", msgHTML({r:"bot", t:ans}));
+    saveLocal(); scrollLog();
+  }, 450);
+}
+
+/* =========================================================
+   RENDER + EVENTS
+   ========================================================= */
+const ICON = {
+  ringkasan:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  day1:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  day2:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+  tugas:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/>'
+};
+const TABS = [["ringkasan","Ringkasan","Ringkasan"],["day1","Day-1 (Sabtu)","Day-1"],["day2","Day-2 (Minggu)","Day-2"],["tugas","Penugasan","Tugas"],["link","Link","Link"],["chat","Chatbot","Chat"]];
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = TABS.map(([id,l,sh])=>`<button type="button" data-act="tab" data-v="${id}" ${ui.tab===id?'aria-current="page"':""} aria-label="${l}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[id]}</svg><span class="lbl">${sh}</span><span class="lbl-l">${l}</span></button>`).join("");
+}
+function renderView(){
+  const v = document.getElementById("view");
+  let h = "";
+  if(!persistent) h += `<div class="warn">Penyimpanan browser tidak aktif. Ceklis dan akunmu hilang saat halaman ditutup.</div>`;
+  if(ui.tab==="ringkasan") h += homeView();
+  else if(ui.tab==="day1") h += dayView("day1");
+  else if(ui.tab==="day2") h += dayView("day2");
+  else if(ui.tab==="tugas") h += tasksView();
+  else if(ui.tab==="link") h += linksView();
+  else h += chatView();
+  v.innerHTML = h;
+  if(ui.tab==="chat") scrollLog();
+}
+function renderFoot(){
+  const el = document.getElementById("footRow");
+  el.innerHTML = ui.confirmDelete
+    ? `<span>Hapus akun “${esc(session.display)}” dan semua datanya dari server?</span><button type="button" class="btn small" style="background:var(--rose)" data-act="del-yes">Ya, hapus</button><button type="button" class="btn ghost" data-act="del-no">Batal</button>`
+    : `<span>Data tersimpan di akunmu dan ikut ke semua perangkat.</span><button type="button" class="btn ghost" data-act="del-ask">Hapus akun saya</button>`;
+}
+function go(tab){
+  ui.tab = tab; renderTabs(); renderView(); window.scrollTo(0,0);
+}
+
+document.addEventListener("click", ev=>{
+  const el = ev.target.closest("[data-act]"); if(!el) return;
+  const a = el.dataset.act;
+  switch(a){
+    case "auth-mode": setAuthMode(el.dataset.v); break;
+    case "logout": logout(); break;
+    case "tab": if(el.tagName==="A") ev.preventDefault(); go(el.dataset.v); break;
+    case "acc": {
+      const id = el.dataset.id; const cur = el.getAttribute("aria-expanded")==="true";
+      ui.closed[id] = cur; // cur true -> menjadi tertutup
+      el.setAttribute("aria-expanded", String(!cur));
+      document.getElementById("b-"+id).hidden = cur;
+      break; }
+    case "acc-all": { el.dataset.ids.split(",").forEach(id=>ui.closed[id] = el.dataset.v==="close"); renderView(); break; }
+    case "gender": data.gender = el.dataset.v; saveData(); renderView(); break;
+    case "pants": data.pants = el.dataset.v; saveData(); renderView(); break;
+    case "reset-checks": data.checks[el.dataset.day] = {}; saveData(); renderView(); toast("Ceklis dikosongkan"); break;
+    case "sort": data.sort = el.dataset.v; saveData(); renderView(); break;
+    case "ftype": data.ftype = el.dataset.v; saveData(); renderView(); break;
+    case "task-more": ui.open["t-"+el.dataset.id] = !ui.open["t-"+el.dataset.id]; renderView(); break;
+    case "copy": copyText(el.dataset.k); break;
+    case "copy-dyn": copyDyn(el.dataset.t); break;
+    case "ask": { const q = el.dataset.q; if(ui.tab!=="chat"){ go("chat"); } sendChat(q); break; }
+    case "chat-clear": data.chat = []; saveLocal(); renderView(); break;
+    case "del-ask": ui.confirmDelete = true; renderFoot(); break;
+    case "del-no": ui.confirmDelete = false; renderFoot(); break;
+    case "del-yes": deleteAccount(); break;
+  }
+});
+document.addEventListener("change", ev=>{
+  const el = ev.target.closest("[data-act]"); if(!el) return;
+  switch(el.dataset.act){
+    case "check": { const c = data.checks[el.dataset.day]; if(el.checked) c[el.dataset.id]=true; else delete c[el.dataset.id]; saveData(); renderView(); break; }
+    case "hijab": data.hijab = el.checked; saveData(); renderView(); break;
+    case "pdd": data.pdd = el.checked; saveData(); renderView(); break;
+    case "task-done": if(el.checked) data.done[el.dataset.id]=true; else delete data.done[el.dataset.id]; saveData(); renderView(); break;
+    case "hide-done": data.hideDone = el.checked; saveData(); renderView(); break;
+  }
+});
+document.addEventListener("input", ev=>{
+  const el = ev.target.closest("[data-gen]"); if(!el) return;
+  data.prof[el.dataset.gen] = el.value; saveData();
+  const out = document.getElementById("genOut"); if(out) out.innerHTML = genHTML();
+});
+document.addEventListener("submit", ev=>{
+  if(ev.target.id==="chatForm"){ ev.preventDefault(); const i=document.getElementById("chatIn"); const q=i.value; i.value=""; sendChat(q); }
+});
+document.getElementById("authForm").addEventListener("submit", submitAuth);
+document.addEventListener("focusin", e=>{ if(e.target.matches && e.target.matches("input[type=text],input[type=password],input:not([type])") && window.innerWidth<=720) document.body.classList.add("kbd"); });
+document.addEventListener("focusout", ()=>{ setTimeout(()=>{ const a=document.activeElement; if(!(a && a.matches && a.matches("input"))) document.body.classList.remove("kbd"); }, 80); });
+document.getElementById("showPw").addEventListener("change", e=>{ document.getElementById("pw").type = e.target.checked ? "text" : "password"; });
+
+/* ---------- start ---------- */
+(async function init(){
+  const token = store.get(TOKEN_KEY);
+  if(!token){ showAuth(); return; }
+  showSplash(true);
+  try{
+    const r = await rpc("me", {token});
+    if(r && r.ok) startSession({token, nick:r.nick, display:r.display, data:r.data, updated:r.updated});
+    else { clearLocal(true); showAuth(); }
+  }catch(e){
+    // tidak ada koneksi: pakai salinan terakhir di perangkat
+    const nick = store.get(NICK_KEY), cache = nick ? readJSON(CACHE_PREFIX+nick, null) : null;
+    if(nick && cache){
+      session = {nick, display:store.get(DISP_KEY)||nick, token};
+      applyLoaded(nick, null, 0, true);
+      ui.tab = "ringkasan"; showApp(); setSync("offline"); dirty = true;
+    }else showAuth();
+  }
+})();
+</script>
+</body>
+</html>
