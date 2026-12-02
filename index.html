@@ -284,11 +284,8 @@ body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
 button,a,input,label.switch{touch-action:manipulation}
 input,button{-webkit-appearance:none;appearance:none}
 input[type=checkbox]{-webkit-appearance:auto;appearance:auto}
-header.top{padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));overflow:hidden}
-header.top::after{margin:14px -120px 0}
-.tabs-in{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
-main{padding:22px max(18px,env(safe-area-inset-right)) 80px max(18px,env(safe-area-inset-left))}
-footer.foot{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header.top{padding-top:calc(14px + env(safe-area-inset-top))}
+.top-in,.tabs-in,main,footer.foot{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
 #auth{min-height:100dvh}
 .splash{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:linear-gradient(160deg,#1d4f8f 0%,#2a74bd 55%,#e8801a 130%);color:#fff;font-weight:800}
 .splash p{margin:0}
@@ -321,21 +318,6 @@ footer.foot{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(1
   .chat-log{height:min(52dvh,480px)}
 }
 @media (max-width:480px){ .sync .t{display:none} .sync{padding:8px} .who .nick{max-width:96px} }
-@media (max-width:720px){
-  main{padding-top:24px}
-  .page-title{margin:0 0 16px}
-  .card{padding:16px 18px;margin-bottom:14px}
-  .acc-h{padding:15px 18px}
-  .acc-b{padding:4px 18px 18px}
-  .hello{padding:20px 20px}
-  .filters{padding:14px}
-  .aibox,.arrive,.warn,.nobring,.extra{padding-left:16px;padding-right:16px}
-  .chat-log{padding:16px}
-  .composer{padding:12px 14px 14px}
-  .chips{padding:12px 14px 6px}
-  #auth{padding:max(28px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
-  .auth-card{padding:28px 22px}
-}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
